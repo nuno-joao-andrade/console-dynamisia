@@ -1,0 +1,1235 @@
+# Canonical Back Office RBAC Manifest (Appendix F parity: 137 endpoints, 70 B.1.3 rows)
+# Verified by cargo test -p admin_api --test full_integration
+
+[[endpoint]]
+id = "BKO-API-001"
+method = "GET"
+path = "/admin/api/overview/north-star"
+matrix_row = 1
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-002"
+method = "GET"
+path = "/admin/api/matching/queue"
+matrix_row = 2
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-003"
+method = "GET"
+path = "/admin/api/matching/campaigns/:id/candidates"
+matrix_row = 3
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-004"
+method = "POST"
+path = "/admin/api/matching/decisions"
+matrix_row = 3
+is_mutation = true
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-005"
+method = "POST"
+path = "/admin/api/creators/:id/verification"
+matrix_row = 4
+is_mutation = true
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-006"
+method = "POST"
+path = "/admin/api/workspaces/:id/fund-deposits"
+matrix_row = 33
+is_mutation = true
+step_up = "Some(SU::Money)"
+two_person = "TP::MoneyThreshold"
+
+[[endpoint]]
+id = "BKO-API-007"
+method = "POST"
+path = "/admin/api/workspaces/:id/allocations"
+matrix_row = 34
+is_mutation = true
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-008"
+method = "GET"
+path = "/admin/api/shipping/tasks"
+matrix_row = 24
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-009"
+method = "PATCH"
+path = "/admin/api/shipping/tasks/:id"
+matrix_row = 24
+is_mutation = true
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-010"
+method = "GET"
+path = "/admin/api/safety/cases"
+matrix_row = 25
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-011"
+method = "POST"
+path = "/admin/api/safety/cases/:id/actions"
+matrix_row = 26
+is_mutation = true
+step_up = "Some(SU::DestructiveModeration)"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-012"
+method = "POST"
+path = "/admin/api/disputes/:id/confirmations"
+matrix_row = 22
+is_mutation = true
+step_up = "Some(SU::Money)"
+two_person = "TP::MoneyThreshold"
+
+[[endpoint]]
+id = "BKO-API-013"
+method = "GET"
+path = "/admin/api/finance/reconciliation"
+matrix_row = 35
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-014"
+method = "POST"
+path = "/admin/api/approval-requests/:id/approve"
+matrix_row = 31
+is_mutation = true
+step_up = "Some(SU::Money)"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-015"
+method = "POST"
+path = "/admin/api/threads/:id/messages"
+matrix_row = 36
+is_mutation = true
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-016"
+method = "POST"
+path = "/admin/api/broadcasts"
+matrix_row = 61
+is_mutation = true
+step_up = "None"
+two_person = "TP::BroadcastOver500"
+
+[[endpoint]]
+id = "BKO-API-017"
+method = "POST"
+path = "/admin/api/impersonations"
+matrix_row = 48
+is_mutation = true
+step_up = "Some(SU::RolesSecurity)"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-018"
+method = "PUT"
+path = "/admin/api/config"
+matrix_row = 49
+is_mutation = true
+step_up = "Some(SU::ConfigContent)"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-019"
+method = "POST"
+path = "/admin/api/auth/step-up"
+matrix_row = 0
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-020"
+method = "GET"
+path = "/admin/api/me"
+matrix_row = 0
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-021"
+method = "POST"
+path = "/admin/api/reveals"
+matrix_row = 0
+is_mutation = true
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-022"
+method = "POST"
+path = "/admin/api/matching/decisions/:id/undo"
+matrix_row = 3
+is_mutation = true
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-023"
+method = "POST"
+path = "/admin/api/campaigns/:id/managed-shortlist/items"
+matrix_row = 3
+is_mutation = true
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-024"
+method = "POST"
+path = "/admin/api/campaigns/:id/managed-shortlist/deliver"
+matrix_row = 3
+is_mutation = true
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-025"
+method = "GET"
+path = "/admin/api/creators/:id/inspector"
+matrix_row = 6
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-026"
+method = "GET"
+path = "/admin/api/creators"
+matrix_row = 56
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-027"
+method = "GET"
+path = "/admin/api/creators/:id"
+matrix_row = 56
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-028"
+method = "POST"
+path = "/admin/api/creators/:id/flags"
+matrix_row = 5
+is_mutation = true
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-029"
+method = "POST"
+path = "/admin/api/creators/:id/suspension"
+matrix_row = 5
+is_mutation = true
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-030"
+method = "POST"
+path = "/admin/api/creators/:id/ban"
+matrix_row = 27
+is_mutation = true
+step_up = "Some(SU::DestructiveModeration)"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-031"
+method = "GET"
+path = "/admin/api/workspaces"
+matrix_row = 7
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-032"
+method = "GET"
+path = "/admin/api/workspaces/:id"
+matrix_row = 7
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-033"
+method = "PATCH"
+path = "/admin/api/workspaces/:id/account-manager"
+matrix_row = 7
+is_mutation = true
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-034"
+method = "POST"
+path = "/admin/api/workspaces/:id/notes"
+matrix_row = 8
+is_mutation = true
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-035"
+method = "POST"
+path = "/admin/api/workspaces/:id/flags"
+matrix_row = 8
+is_mutation = true
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-036"
+method = "POST"
+path = "/admin/api/workspaces/:id/ownership-transfer"
+matrix_row = 9
+is_mutation = true
+step_up = "Some(SU::RolesSecurity)"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-037"
+method = "GET"
+path = "/admin/api/agencies"
+matrix_row = 10
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-038"
+method = "GET"
+path = "/admin/api/agencies/:id"
+matrix_row = 10
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-039"
+method = "PATCH"
+path = "/admin/api/agencies/:id/account-manager"
+matrix_row = 10
+is_mutation = true
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-040"
+method = "POST"
+path = "/admin/api/agencies/:id/delegations/:did/suspend"
+matrix_row = 11
+is_mutation = true
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-041"
+method = "GET"
+path = "/admin/api/campaigns"
+matrix_row = 12
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-042"
+method = "GET"
+path = "/admin/api/campaigns/:id"
+matrix_row = 12
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-043"
+method = "POST"
+path = "/admin/api/campaigns/:id/pause"
+matrix_row = 13
+is_mutation = true
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-044"
+method = "POST"
+path = "/admin/api/campaigns/:id/cancel"
+matrix_row = 13
+is_mutation = true
+step_up = "Some(SU::Money)"
+two_person = "TP::MoneyThreshold"
+
+[[endpoint]]
+id = "BKO-API-045"
+method = "GET"
+path = "/admin/api/jobs"
+matrix_row = 14
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-046"
+method = "GET"
+path = "/admin/api/jobs/:id"
+matrix_row = 14
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-047"
+method = "POST"
+path = "/admin/api/jobs/:id/deadline"
+matrix_row = 15
+is_mutation = true
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-048"
+method = "POST"
+path = "/admin/api/jobs/:id/review-escalation"
+matrix_row = 18
+is_mutation = true
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-049"
+method = "POST"
+path = "/admin/api/jobs/:id/force-transition"
+matrix_row = 58
+is_mutation = true
+step_up = "Some(SU::DestructiveModeration)"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-050"
+method = "GET"
+path = "/admin/api/deliverables"
+matrix_row = 16
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-051"
+method = "GET"
+path = "/admin/api/deliverables/:id"
+matrix_row = 16
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-052"
+method = "POST"
+path = "/admin/api/deliverables/:id/return"
+matrix_row = 17
+is_mutation = true
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-053"
+method = "POST"
+path = "/admin/api/deliverables/:id/clear"
+matrix_row = 16
+is_mutation = true
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-054"
+method = "GET"
+path = "/admin/api/disputes"
+matrix_row = 19
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-055"
+method = "GET"
+path = "/admin/api/disputes/:id"
+matrix_row = 19
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-056"
+method = "POST"
+path = "/admin/api/disputes/:id/proposal"
+matrix_row = 20
+is_mutation = true
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-057"
+method = "POST"
+path = "/admin/api/disputes/:id/second-review"
+matrix_row = 21
+is_mutation = true
+step_up = "Some(SU::Money)"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-058"
+method = "GET"
+path = "/admin/api/disputes/:id/export.pdf"
+matrix_row = 23
+is_mutation = false
+step_up = "Some(SU::RevealsExports)"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-059"
+method = "GET"
+path = "/admin/api/shipping/tasks/:id"
+matrix_row = 24
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-060"
+method = "POST"
+path = "/admin/api/shipping/tasks/:id/incident"
+matrix_row = 24
+is_mutation = true
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-061"
+method = "POST"
+path = "/admin/api/shipping/tasks/:id/replacement"
+matrix_row = 24
+is_mutation = true
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-062"
+method = "GET"
+path = "/admin/api/safety/cases/:id"
+matrix_row = 25
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-063"
+method = "GET"
+path = "/admin/api/safety/under-18"
+matrix_row = 28
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-064"
+method = "POST"
+path = "/admin/api/safety/under-18"
+matrix_row = 28
+is_mutation = true
+step_up = "Some(SU::DestructiveModeration)"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-065"
+method = "DELETE"
+path = "/admin/api/safety/under-18/:id"
+matrix_row = 28
+is_mutation = true
+step_up = "Some(SU::DestructiveModeration)"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-066"
+method = "GET"
+path = "/admin/api/finance/payments"
+matrix_row = 29
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-067"
+method = "GET"
+path = "/admin/api/finance/ledger"
+matrix_row = 29
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-068"
+method = "POST"
+path = "/admin/api/finance/ledger/adjustments"
+matrix_row = 30
+is_mutation = true
+step_up = "Some(SU::Money)"
+two_person = "TP::MoneyThreshold"
+
+[[endpoint]]
+id = "BKO-API-069"
+method = "POST"
+path = "/admin/api/finance/refunds"
+matrix_row = 30
+is_mutation = true
+step_up = "Some(SU::Money)"
+two_person = "TP::MoneyThreshold"
+
+[[endpoint]]
+id = "BKO-API-070"
+method = "POST"
+path = "/admin/api/finance/releases/:id/retry"
+matrix_row = 30
+is_mutation = true
+step_up = "Some(SU::Money)"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-071"
+method = "GET"
+path = "/admin/api/finance/manual-payouts"
+matrix_row = 32
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-072"
+method = "POST"
+path = "/admin/api/finance/manual-payouts"
+matrix_row = 32
+is_mutation = true
+step_up = "Some(SU::Money)"
+two_person = "TP::MoneyThreshold"
+
+[[endpoint]]
+id = "BKO-API-073"
+method = "PATCH"
+path = "/admin/api/finance/manual-payouts/:id"
+matrix_row = 32
+is_mutation = true
+step_up = "Some(SU::Money)"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-074"
+method = "GET"
+path = "/admin/api/finance/chargebacks"
+matrix_row = 47
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-075"
+method = "POST"
+path = "/admin/api/finance/chargebacks/:id/evidence"
+matrix_row = 47
+is_mutation = true
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-076"
+method = "GET"
+path = "/admin/api/finance/managed-funds"
+matrix_row = 33
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-077"
+method = "POST"
+path = "/admin/api/finance/reconciliation/failures/:id/resolve"
+matrix_row = 35
+is_mutation = true
+step_up = "Some(SU::Money)"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-078"
+method = "GET"
+path = "/admin/api/approval-requests"
+matrix_row = 31
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-079"
+method = "POST"
+path = "/admin/api/approval-requests/:id/reject"
+matrix_row = 31
+is_mutation = true
+step_up = "Some(SU::Money)"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-080"
+method = "GET"
+path = "/admin/api/finance/fx-rates"
+matrix_row = 62
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-081"
+method = "GET"
+path = "/admin/api/support/tickets"
+matrix_row = 38
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-082"
+method = "GET"
+path = "/admin/api/support/tickets/:id"
+matrix_row = 38
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-083"
+method = "POST"
+path = "/admin/api/support/tickets/:id/reply"
+matrix_row = 38
+is_mutation = true
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-084"
+method = "PATCH"
+path = "/admin/api/support/tickets/:id"
+matrix_row = 38
+is_mutation = true
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-085"
+method = "GET"
+path = "/admin/api/support/canned-replies"
+matrix_row = 39
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-086"
+method = "POST"
+path = "/admin/api/support/canned-replies"
+matrix_row = 39
+is_mutation = true
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-087"
+method = "GET"
+path = "/admin/api/threads"
+matrix_row = 36
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-088"
+method = "POST"
+path = "/admin/api/threads/:id/join"
+matrix_row = 36
+is_mutation = true
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-089"
+method = "POST"
+path = "/admin/api/broadcasts/preview"
+matrix_row = 61
+is_mutation = true
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-090"
+method = "GET"
+path = "/admin/api/broadcasts"
+matrix_row = 61
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-091"
+method = "GET"
+path = "/admin/api/qualifier/briefs"
+matrix_row = 41
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-092"
+method = "POST"
+path = "/admin/api/qualifier/briefs/:id/review"
+matrix_row = 41
+is_mutation = true
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-093"
+method = "GET"
+path = "/admin/api/help/articles"
+matrix_row = 42
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-094"
+method = "POST"
+path = "/admin/api/help/articles"
+matrix_row = 42
+is_mutation = true
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-095"
+method = "PATCH"
+path = "/admin/api/help/articles/:id"
+matrix_row = 42
+is_mutation = true
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-096"
+method = "GET"
+path = "/admin/api/community/posts"
+matrix_row = 43
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-097"
+method = "POST"
+path = "/admin/api/community/posts/:id/moderate"
+matrix_row = 43
+is_mutation = true
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-098"
+method = "GET"
+path = "/admin/api/challenges"
+matrix_row = 44
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-099"
+method = "POST"
+path = "/admin/api/challenges"
+matrix_row = 44
+is_mutation = true
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-100"
+method = "GET"
+path = "/admin/api/shop/products"
+matrix_row = 45
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-101"
+method = "POST"
+path = "/admin/api/shop/products/:id/decision"
+matrix_row = 45
+is_mutation = true
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-102"
+method = "GET"
+path = "/admin/api/growth/referrals"
+matrix_row = 46
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-103"
+method = "GET"
+path = "/admin/api/leads"
+matrix_row = 60
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-104"
+method = "GET"
+path = "/admin/api/tasks"
+matrix_row = 57
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-105"
+method = "PATCH"
+path = "/admin/api/tasks/:id"
+matrix_row = 57
+is_mutation = true
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-106"
+method = "GET"
+path = "/admin/api/config"
+matrix_row = 49
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-107"
+method = "POST"
+path = "/admin/api/config/releases/:id/rollback"
+matrix_row = 63
+is_mutation = true
+step_up = "Some(SU::ConfigContent)"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-108"
+method = "PUT"
+path = "/admin/api/feature-flags/:key"
+matrix_row = 50
+is_mutation = true
+step_up = "Some(SU::ConfigContent)"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-109"
+method = "GET"
+path = "/admin/api/staff"
+matrix_row = 51
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-110"
+method = "POST"
+path = "/admin/api/staff"
+matrix_row = 51
+is_mutation = true
+step_up = "Some(SU::RolesSecurity)"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-111"
+method = "PATCH"
+path = "/admin/api/staff/:id/roles"
+matrix_row = 51
+is_mutation = true
+step_up = "Some(SU::RolesSecurity)"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-112"
+method = "POST"
+path = "/admin/api/staff/:id/disable"
+matrix_row = 51
+is_mutation = true
+step_up = "Some(SU::RolesSecurity)"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-113"
+method = "POST"
+path = "/admin/api/staff/:id/mfa-reset"
+matrix_row = 51
+is_mutation = true
+step_up = "Some(SU::RolesSecurity)"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-114"
+method = "GET"
+path = "/admin/api/audit-events"
+matrix_row = 52
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-115"
+method = "POST"
+path = "/admin/api/audit-events/exports"
+matrix_row = 53
+is_mutation = true
+step_up = "Some(SU::RevealsExports)"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-116"
+method = "GET"
+path = "/admin/api/audit-events/integrity"
+matrix_row = 53
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-117"
+method = "GET"
+path = "/admin/api/metrics"
+matrix_row = 1
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-118"
+method = "GET"
+path = "/admin/api/metrics/:key/series"
+matrix_row = 1
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-119"
+method = "POST"
+path = "/admin/api/metrics/exports"
+matrix_row = 1
+is_mutation = true
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-120"
+method = "GET"
+path = "/admin/api/ai-requests"
+matrix_row = 54
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-121"
+method = "DELETE"
+path = "/admin/api/impersonations/:id"
+matrix_row = 48
+is_mutation = true
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-122"
+method = "GET"
+path = "/admin/api/stream"
+matrix_row = 0
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-123"
+method = "GET"
+path = "/admin/api/search"
+matrix_row = 0
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-124"
+method = "POST"
+path = "/admin/api/shipping/tasks/:id/quote"
+matrix_row = 24
+is_mutation = true
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-125"
+method = "GET"
+path = "/admin/api/content/strings"
+matrix_row = 66
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-126"
+method = "PATCH"
+path = "/admin/api/content/strings/:key"
+matrix_row = 66
+is_mutation = true
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-127"
+method = "POST"
+path = "/admin/api/content/translations/ai-draft"
+matrix_row = 66
+is_mutation = true
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-128"
+method = "POST"
+path = "/admin/api/content/releases"
+matrix_row = 68
+is_mutation = true
+step_up = "None"
+two_person = "TP::SensitiveCms"
+
+[[endpoint]]
+id = "BKO-API-129"
+method = "POST"
+path = "/admin/api/content/releases/:id/rollback"
+matrix_row = 68
+is_mutation = true
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-130"
+method = "GET"
+path = "/admin/api/content/glossary"
+matrix_row = 67
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-131"
+method = "POST"
+path = "/admin/api/content/term-renames"
+matrix_row = 67
+is_mutation = true
+step_up = "Some(SU::ConfigContent)"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-132"
+method = "POST"
+path = "/admin/api/content/legal-versions"
+matrix_row = 67
+is_mutation = true
+step_up = "Some(SU::ConfigContent)"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-133"
+method = "GET"
+path = "/admin/api/pilot/daily"
+matrix_row = 1
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-134"
+method = "POST"
+path = "/admin/api/pilot/review-entries"
+matrix_row = 69
+is_mutation = true
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-135"
+method = "PUT"
+path = "/admin/api/pilot/targets/:metric_key"
+matrix_row = 70
+is_mutation = true
+step_up = "Some(SU::ConfigContent)"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-136"
+method = "GET"
+path = "/admin/api/content-results"
+matrix_row = 1
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"
+
+[[endpoint]]
+id = "BKO-API-137"
+method = "GET"
+path = "/admin/api/pilot/report/export"
+matrix_row = 69
+is_mutation = false
+step_up = "None"
+two_person = "TP::None"

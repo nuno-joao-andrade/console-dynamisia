@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Real-time projection documents only (Section 7.10: TEC-RT-1..5).
+    // Customer app (/b/*, /c/*, /g/*) uses Cloud Firestore exclusively (SSE disabled on api);
+    // clients read their own /users/{uid}/workspaces/{workspace_id}/... and /users/{uid}/self/state
+    // counter/sequence docs via onSnapshot, and staff read /staff/{uid}/topbar SLA pills (B.2.5).
+    // Clients can NEVER write any document.
+    match /users/{uid}/{document=**} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+    match /staff/{uid}/{document=**} {
+      allow read: if request.auth != null && request.auth.uid == uid && request.auth.token.staff == true;
+      allow write: if false;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

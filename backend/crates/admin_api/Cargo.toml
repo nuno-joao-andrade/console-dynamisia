@@ -1,0 +1,33 @@
+[package]
+name = "admin_api"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+admin_auth = { path = "../admin_auth" }
+app = { path = "../app" }
+axum.workspace = true
+chrono.workspace = true
+common = { path = "../common" }
+content = { path = "../content" }
+db = { path = "../db" }
+domain = { path = "../domain" }
+futures-util.workspace = true
+http.workspace = true
+jobs = { path = "../jobs" }
+masking = { path = "../masking" }
+parking_lot.workspace = true
+payments = { path = "../payments" }
+serde.workspace = true
+serde_json.workspace = true
+shipping = { path = "../shipping" }
+sqlx.workspace = true
+tokio.workspace = true
+tower.workspace = true
+tower-http.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+api = { path = "../api" }
+http-body-util.workspace = true

@@ -1,0 +1,4 @@
+name: projects/{{PROJECT_ID}}/policies/storage.publicAccessPrevention
+spec:
+  rules:
+    - enforce: true

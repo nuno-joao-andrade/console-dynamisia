@@ -1,0 +1,70 @@
+# Dynamisia local development stack (TEC-PORT-1: EVERY technical port >= 9000)
+# Note: When using an already-running host PostgreSQL (localhost:5432), skip the optional `postgres` profile.
+services:
+  postgres:
+    image: postgres:16-alpine
+    profiles: ["with-local-pg"]
+    environment:
+      POSTGRES_DB: dynamisia
+      POSTGRES_USER: dynamisia
+      POSTGRES_PASSWORD: "!dynamisia123"
+    command: ["postgres", "-p", "9020"]
+    ports:
+      - "9020:9020"
+
+  valkey:
+    image: valkey/valkey:8.0-alpine
+    command: ["valkey-server", "--port", "9030"]
+    ports:
+      - "9030:9030"
+
+  fake-gcs:
+    image: fsouza/fake-gcs-server:latest
+    command: ["-scheme", "http", "-port", "9040"]
+    ports:
+      - "9040:9040"
+
+  mailpit:
+    image: axllent/mailpit:latest
+    environment:
+      MP_SMTP_BIND_ADDR: "0.0.0.0:9070"
+      MP_UI_BIND_ADDR: "0.0.0.0:9071"
+    ports:
+      - "9070:9070"
+      - "9071:9071"
+
+  api:
+    build:
+      context: ./backend
+    environment:
+      RUN_MODE: serve
+      API_PORT: "9000"
+      PORT: "9000"
+      DATABASE_URL: "${DATABASE_URL:-postgres://dynamisia:%21dynamisia123@host.docker.internal:5432/dynamisia}"
+      VALKEY_PORT: "9030"
+    ports:
+      - "9000:9000"
+
+  admin-api:
+    build:
+      context: ./backend
+    environment:
+      RUN_MODE: serve-admin
+      ADMIN_API_PORT: "9001"
+      PORT: "9001"
+      DATABASE_URL: "${DATABASE_URL:-postgres://dynamisia:%21dynamisia123@host.docker.internal:5432/dynamisia}"
+      VALKEY_PORT: "9030"
+    ports:
+      - "9001:9001"
+
+  worker:
+    build:
+      context: ./backend
+    environment:
+      RUN_MODE: worker
+      WORKER_PORT: "9002"
+      PORT: "9002"
+      DATABASE_URL: "${DATABASE_URL:-postgres://dynamisia:%21dynamisia123@host.docker.internal:5432/dynamisia}"
+      VALKEY_PORT: "9030"
+    ports:
+      - "9002:9002"

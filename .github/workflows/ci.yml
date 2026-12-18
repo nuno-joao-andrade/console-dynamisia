@@ -1,0 +1,47 @@
+name: Dynamisia CI (WIF + RBAC Matrix + Bundle Isolation + Copy Hygiene)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    env:
+      API_PORT: "9000"
+      ADMIN_API_PORT: "9001"
+      WORKER_PORT: "9002"
+      PG_PORT: "9020"
+      VALKEY_PORT: "9030"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Rust fmt, clippy & workspace tests (incl. 137-endpoint RBAC matrix)
+        working-directory: backend
+        run: |
+          cargo fmt --check
+          cargo clippy --workspace --all-targets -- -D warnings
+          cargo test --workspace
+
+  frontend-and-gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install, typecheck, test & build isolated Vite bundles
+        working-directory: frontend
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm run typecheck
+          pnpm run test
+          pnpm run build
+      - name: Run CI isolation, copy & infra gates
+        run: |
+          node scripts/ci/check-admin-bundle-isolation.mjs
+          node scripts/ci/check-hardcoded-copy.mjs
+          python3 scripts/ci/check-copy-hygiene.py
+          bash -n infra/provision.sh infra/lib/common.sh infra/scripts/*.sh

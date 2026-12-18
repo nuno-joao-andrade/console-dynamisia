@@ -1,0 +1,9 @@
+[package]
+name = "content"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+common = { path = "../common" }
+masking = { path = "../masking" }
+serde.workspace = true

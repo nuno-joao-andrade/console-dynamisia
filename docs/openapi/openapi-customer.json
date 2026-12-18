@@ -1,0 +1,1061 @@
+{
+  "info": {
+    "title": "Dynamisia Customer API",
+    "version": "2026-11-27"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/content/{uuid}": {
+      "get": {
+        "operationId": "streamContent",
+        "responses": {
+          "200": {
+            "description": "Sandboxed stream"
+          }
+        }
+      }
+    },
+    "/api/v1/access-requests": {
+      "post": {
+        "operationId": "createAccessRequest",
+        "responses": {
+          "201": {
+            "description": "Access request logged"
+          }
+        }
+      }
+    },
+    "/api/v1/account": {
+      "get": {
+        "operationId": "getCustomerAccount",
+        "responses": {
+          "200": {
+            "description": "Account settings, FX rates, sessions, privacy log, tickets"
+          }
+        }
+      },
+      "put": {
+        "operationId": "updateCustomerAccount",
+        "responses": {
+          "200": {
+            "description": "Account updated"
+          }
+        }
+      }
+    },
+    "/api/v1/account/2fa/disable": {
+      "post": {
+        "operationId": "disableAccount2fa",
+        "responses": {
+          "200": {
+            "description": "2FA disabled"
+          }
+        }
+      }
+    },
+    "/api/v1/account/2fa/enroll": {
+      "post": {
+        "operationId": "enrollAccount2fa",
+        "responses": {
+          "200": {
+            "description": "2FA enrolled"
+          }
+        }
+      }
+    },
+    "/api/v1/account/delete": {
+      "post": {
+        "operationId": "deleteAccount",
+        "responses": {
+          "200": {
+            "description": "Account closed"
+          }
+        }
+      }
+    },
+    "/api/v1/account/export": {
+      "get": {
+        "operationId": "exportAccountData",
+        "responses": {
+          "200": {
+            "description": "GDPR data export"
+          }
+        }
+      }
+    },
+    "/api/v1/account/notifications/push": {
+      "post": {
+        "operationId": "togglePushNotifications",
+        "responses": {
+          "200": {
+            "description": "Push preference saved"
+          }
+        }
+      }
+    },
+    "/api/v1/account/password": {
+      "post": {
+        "operationId": "changeAccountPassword",
+        "responses": {
+          "200": {
+            "description": "Password changed"
+          }
+        }
+      }
+    },
+    "/api/v1/account/sessions": {
+      "get": {
+        "operationId": "listAccountSessions",
+        "responses": {
+          "200": {
+            "description": "Active sessions"
+          }
+        }
+      }
+    },
+    "/api/v1/account/sessions/{id}": {
+      "delete": {
+        "operationId": "revokeAccountSession",
+        "responses": {
+          "200": {
+            "description": "Session revoked"
+          }
+        }
+      }
+    },
+    "/api/v1/agency/clients": {
+      "post": {
+        "operationId": "createAgencyClient",
+        "responses": {
+          "201": {
+            "description": "Agency client workspace created"
+          }
+        }
+      }
+    },
+    "/api/v1/agency/clients/{workspace_id}/request-billing": {
+      "post": {
+        "operationId": "requestAgencyClientBilling",
+        "responses": {
+          "201": {
+            "description": "Agency billing request submitted"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "operationId": "authLogin",
+        "responses": {
+          "200": {
+            "description": "Signed in"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "operationId": "authLogout",
+        "responses": {
+          "200": {
+            "description": "Signed out"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/me": {
+      "get": {
+        "operationId": "authMe",
+        "responses": {
+          "200": {
+            "description": "Active customer session"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/password-reset/confirm": {
+      "post": {
+        "operationId": "confirmPasswordReset",
+        "responses": {
+          "200": {
+            "description": "Password updated"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/password-reset/request": {
+      "post": {
+        "operationId": "requestPasswordReset",
+        "responses": {
+          "200": {
+            "description": "Password reset requested"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/register": {
+      "post": {
+        "operationId": "authRegister",
+        "responses": {
+          "201": {
+            "description": "Account created"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/resend-verification": {
+      "post": {
+        "operationId": "resendVerification",
+        "responses": {
+          "200": {
+            "description": "Verification code resent"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/social": {
+      "post": {
+        "operationId": "authSocial",
+        "responses": {
+          "200": {
+            "description": "Social sign-in completed"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/verify-email": {
+      "post": {
+        "operationId": "verifyEmail",
+        "responses": {
+          "200": {
+            "description": "Email verified"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/view-as/{id}": {
+      "get": {
+        "operationId": "authViewAs",
+        "responses": {
+          "200": {
+            "description": "Read-only impersonation session"
+          }
+        }
+      }
+    },
+    "/api/v1/brand/bootstrap": {
+      "get": {
+        "operationId": "getBrandBootstrap",
+        "responses": {
+          "200": {
+            "description": "Complete Brand and Agency workspace bootstrap"
+          }
+        }
+      }
+    },
+    "/api/v1/content-bundle/{locale}": {
+      "get": {
+        "operationId": "getContentBundle",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/creator/academy/{track_id}/progress": {
+      "post": {
+        "operationId": "advanceAcademyTrack",
+        "responses": {
+          "200": {
+            "description": "Academy lesson completed"
+          }
+        }
+      }
+    },
+    "/api/v1/creator/applications/{id}/withdraw": {
+      "post": {
+        "operationId": "withdrawCreatorApplication",
+        "responses": {
+          "200": {
+            "description": "Application withdrawn"
+          }
+        }
+      }
+    },
+    "/api/v1/creator/challenges/{challenge_id}/submit": {
+      "post": {
+        "operationId": "submitChallengeEntry",
+        "responses": {
+          "201": {
+            "description": "Challenge entry recorded"
+          }
+        }
+      }
+    },
+    "/api/v1/creator/community/posts": {
+      "post": {
+        "operationId": "createCommunityPost",
+        "responses": {
+          "201": {
+            "description": "Creator forum post published"
+          }
+        }
+      }
+    },
+    "/api/v1/creator/community/posts/{post_id}/replies": {
+      "post": {
+        "operationId": "createCommunityReply",
+        "responses": {
+          "201": {
+            "description": "Creator forum reply published"
+          }
+        }
+      }
+    },
+    "/api/v1/creator/dyna/ask": {
+      "post": {
+        "operationId": "askDynaCreator",
+        "responses": {
+          "200": {
+            "description": "Labelled Dyna creator guidance"
+          }
+        }
+      }
+    },
+    "/api/v1/creator/goals": {
+      "post": {
+        "operationId": "createCreatorGoal",
+        "responses": {
+          "201": {
+            "description": "Creator goal created"
+          }
+        }
+      }
+    },
+    "/api/v1/creator/invitations/{invitation_id}/respond": {
+      "post": {
+        "operationId": "respondCreatorInvitation",
+        "responses": {
+          "200": {
+            "description": "Invitation accepted or declined"
+          }
+        }
+      }
+    },
+    "/api/v1/creator/jobs/{job_id}/confirm": {
+      "post": {
+        "operationId": "confirmCreatorJob",
+        "responses": {
+          "200": {
+            "description": "Selected job confirmed within 72h"
+          }
+        }
+      }
+    },
+    "/api/v1/creator/jobs/{job_id}/dispute": {
+      "post": {
+        "operationId": "openCreatorJobDispute",
+        "responses": {
+          "201": {
+            "description": "Creator pre-approval dispute opened"
+          }
+        }
+      }
+    },
+    "/api/v1/creator/jobs/{job_id}/shipping-received": {
+      "post": {
+        "operationId": "confirmCreatorShippingReceived",
+        "responses": {
+          "200": {
+            "description": "Shipping package confirmed received"
+          }
+        }
+      }
+    },
+    "/api/v1/creator/jobs/{job_id}/submit": {
+      "post": {
+        "operationId": "submitCreatorDeliverable",
+        "responses": {
+          "201": {
+            "description": "Deliverable submitted for 72h brand review"
+          }
+        }
+      }
+    },
+    "/api/v1/creator/onboarding": {
+      "post": {
+        "operationId": "submitCreatorOnboarding",
+        "responses": {
+          "201": {
+            "description": "48h onboarding practice video submitted"
+          }
+        }
+      }
+    },
+    "/api/v1/creator/opportunities": {
+      "get": {
+        "operationId": "listCreatorOpportunities",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/creator/opportunities/{campaign_id}/accept": {
+      "post": {
+        "operationId": "acceptCreatorOpportunity",
+        "responses": {
+          "201": {
+            "description": "Opportunity accepted for staff confirmation"
+          }
+        }
+      }
+    },
+    "/api/v1/creator/opportunities/{campaign_id}/apply": {
+      "post": {
+        "operationId": "applyCreatorOpportunity",
+        "responses": {
+          "201": {
+            "description": "Application submitted"
+          }
+        }
+      }
+    },
+    "/api/v1/creator/opportunities/{campaign_id}/save": {
+      "post": {
+        "operationId": "toggleSaveOpportunity",
+        "responses": {
+          "200": {
+            "description": "Saved brief toggled"
+          }
+        }
+      }
+    },
+    "/api/v1/creator/portfolio": {
+      "post": {
+        "operationId": "addCreatorPortfolioItem",
+        "responses": {
+          "201": {
+            "description": "Creator portfolio sample added"
+          }
+        }
+      }
+    },
+    "/api/v1/creator/portfolio/{id}": {
+      "delete": {
+        "operationId": "deleteCreatorPortfolioItem",
+        "responses": {
+          "200": {
+            "description": "Creator portfolio sample deleted"
+          }
+        }
+      }
+    },
+    "/api/v1/creator/profile": {
+      "put": {
+        "operationId": "updateCreatorProfile",
+        "responses": {
+          "200": {
+            "description": "Creator profile and usage-rights rate card updated"
+          }
+        }
+      }
+    },
+    "/api/v1/creator/shop/products": {
+      "post": {
+        "operationId": "createShopProduct",
+        "responses": {
+          "201": {
+            "description": "Creator Shop listing published"
+          }
+        }
+      }
+    },
+    "/api/v1/creator/shop/products/{product_id}/buy": {
+      "post": {
+        "operationId": "buyShopProduct",
+        "responses": {
+          "201": {
+            "description": "Creator Shop purchase placed under 14-day release hold"
+          }
+        }
+      }
+    },
+    "/api/v1/creator/shop/purchases/{purchase_id}/refund": {
+      "post": {
+        "operationId": "requestShopPurchaseRefund",
+        "responses": {
+          "200": {
+            "description": "14-day Shop purchase refund processed"
+          }
+        }
+      }
+    },
+    "/api/v1/creator/stats": {
+      "get": {
+        "operationId": "getCreatorStats",
+        "responses": {
+          "200": {
+            "description": "21 Creator metrics plus work_record, earnings_split, shared_results"
+          }
+        }
+      }
+    },
+    "/api/v1/creator/studio/projects": {
+      "post": {
+        "operationId": "saveStudioProject",
+        "responses": {
+          "200": {
+            "description": "Creator Studio draft saved with labelled Dyna feedback"
+          }
+        }
+      }
+    },
+    "/api/v1/creator/support/tickets": {
+      "post": {
+        "operationId": "createCreatorSupportTicket",
+        "responses": {
+          "201": {
+            "description": "Support ticket opened with 24h human first-reply SLA"
+          }
+        }
+      }
+    },
+    "/api/v1/creator/threads/ask-dynamisia": {
+      "post": {
+        "operationId": "openAskDynamisiaRelay",
+        "responses": {
+          "201": {
+            "description": "Pre-confirmation staff relay thread opened"
+          }
+        }
+      }
+    },
+    "/api/v1/creator/threads/{thread_id}/messages": {
+      "post": {
+        "operationId": "sendCreatorMessage",
+        "responses": {
+          "201": {
+            "description": "Contact-masked message sent"
+          }
+        }
+      }
+    },
+    "/api/v1/creator/wallet/payout-now": {
+      "post": {
+        "operationId": "requestCreatorPayoutNow",
+        "responses": {
+          "201": {
+            "description": "Pay out now requested"
+          }
+        }
+      }
+    },
+    "/api/v1/creator/workspace": {
+      "get": {
+        "operationId": "getCreatorWorkspace",
+        "responses": {
+          "200": {
+            "description": "Full Creator role workspace across all 6 sections (CRT-01..CRT-33)"
+          }
+        }
+      }
+    },
+    "/api/v1/dyna/brief": {
+      "post": {
+        "operationId": "draftDynaBriefGlobal",
+        "responses": {
+          "200": {
+            "description": "15-section Dyna brief draft"
+          }
+        }
+      }
+    },
+    "/api/v1/dyna/brief/section": {
+      "post": {
+        "operationId": "regenerateDynaBriefSectionGlobal",
+        "responses": {
+          "200": {
+            "description": "Regenerated brief section"
+          }
+        }
+      }
+    },
+    "/api/v1/events": {
+      "post": {
+        "operationId": "ingestEvent",
+        "responses": {
+          "202": {
+            "description": "Accepted"
+          }
+        }
+      }
+    },
+    "/api/v1/invitations/accept": {
+      "post": {
+        "operationId": "acceptInvitation",
+        "responses": {
+          "200": {
+            "description": "Invitation accepted"
+          }
+        }
+      }
+    },
+    "/api/v1/invitations/{token}": {
+      "get": {
+        "operationId": "getInvitationPreview",
+        "responses": {
+          "200": {
+            "description": "Invitation preview"
+          }
+        }
+      }
+    },
+    "/api/v1/notifications/read-all": {
+      "post": {
+        "operationId": "markAllNotificationsRead",
+        "responses": {
+          "200": {
+            "description": "Notifications marked read"
+          }
+        }
+      }
+    },
+    "/api/v1/onboarding/agency": {
+      "post": {
+        "operationId": "submitAgencyOnboarding",
+        "responses": {
+          "200": {
+            "description": "Agency onboarding saved"
+          }
+        }
+      }
+    },
+    "/api/v1/onboarding/brand": {
+      "post": {
+        "operationId": "submitBrandOnboarding",
+        "responses": {
+          "200": {
+            "description": "Brand onboarding saved"
+          }
+        }
+      }
+    },
+    "/api/v1/onboarding/creator": {
+      "post": {
+        "operationId": "submitCreatorOnboardingProfile",
+        "responses": {
+          "200": {
+            "description": "Creator onboarding saved"
+          }
+        }
+      }
+    },
+    "/api/v1/public/help": {
+      "get": {
+        "operationId": "listPublicHelp",
+        "responses": {
+          "200": {
+            "description": "Dynamisia Guide articles"
+          }
+        }
+      }
+    },
+    "/api/v1/public/help/{slug}/feedback": {
+      "post": {
+        "operationId": "votePublicHelpFeedback",
+        "responses": {
+          "200": {
+            "description": "Recorded"
+          }
+        }
+      }
+    },
+    "/api/v1/public/leads": {
+      "post": {
+        "operationId": "createPublicLead",
+        "responses": {
+          "201": {
+            "description": "Created"
+          }
+        }
+      }
+    },
+    "/api/v1/support/tickets": {
+      "post": {
+        "operationId": "createSharedSupportTicket",
+        "responses": {
+          "201": {
+            "description": "Support ticket opened"
+          }
+        }
+      }
+    },
+    "/api/v1/support/tickets/{id}/reply": {
+      "post": {
+        "operationId": "replySharedSupportTicket",
+        "responses": {
+          "201": {
+            "description": "Ticket reply added"
+          }
+        }
+      }
+    },
+    "/api/v1/team-insights": {
+      "get": {
+        "operationId": "listTeamInsights",
+        "responses": {
+          "200": {
+            "description": "From the Dynamisia team insights"
+          }
+        }
+      }
+    },
+    "/api/v1/team-insights/{id}/ack": {
+      "post": {
+        "operationId": "ackTeamInsight",
+        "responses": {
+          "200": {
+            "description": "Insight acknowledged"
+          }
+        }
+      }
+    },
+    "/api/v1/translate": {
+      "post": {
+        "operationId": "translateText",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{workspace_id}/agencies": {
+      "post": {
+        "operationId": "manageWorkspaceAgency",
+        "responses": {
+          "200": {
+            "description": "Agency delegation updated"
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{workspace_id}/applications/{app_id}/decline": {
+      "post": {
+        "operationId": "declineApplicationCreator",
+        "responses": {
+          "200": {
+            "description": "Application declined"
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{workspace_id}/applications/{app_id}/select": {
+      "post": {
+        "operationId": "selectApplicationCreator",
+        "responses": {
+          "201": {
+            "description": "Creator selected and slot created"
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{workspace_id}/applications/{app_id}/shortlist": {
+      "post": {
+        "operationId": "shortlistApplicationCreator",
+        "responses": {
+          "200": {
+            "description": "Application shortlisted"
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{workspace_id}/assets/{asset_id}/extend-rights": {
+      "post": {
+        "operationId": "extendAssetRights",
+        "responses": {
+          "201": {
+            "description": "Usage rights extended"
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{workspace_id}/assets/{asset_id}/publications": {
+      "post": {
+        "operationId": "createAssetPublication",
+        "responses": {
+          "201": {
+            "description": "Created"
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{workspace_id}/brand-profile": {
+      "put": {
+        "operationId": "updateBrandProfile",
+        "responses": {
+          "200": {
+            "description": "Brand profile and budget updated"
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{workspace_id}/campaigns": {
+      "get": {
+        "operationId": "listCampaigns",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "operationId": "createCampaign",
+        "responses": {
+          "201": {
+            "description": "Created"
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{workspace_id}/campaigns/{campaign_id}/brief": {
+      "put": {
+        "operationId": "saveCampaignBrief",
+        "responses": {
+          "200": {
+            "description": "Brief version saved"
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{workspace_id}/campaigns/{campaign_id}/invite": {
+      "post": {
+        "operationId": "inviteCreatorToCampaign",
+        "responses": {
+          "201": {
+            "description": "Invitation sent"
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{workspace_id}/campaigns/{campaign_id}/publish": {
+      "post": {
+        "operationId": "publishCampaign",
+        "responses": {
+          "200": {
+            "description": "Published"
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{workspace_id}/creators/{creator_id}/save": {
+      "post": {
+        "operationId": "toggleSaveCreator",
+        "responses": {
+          "200": {
+            "description": "Saved creator toggled"
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{workspace_id}/dyna/brief": {
+      "post": {
+        "operationId": "draftDynaBrief",
+        "responses": {
+          "200": {
+            "description": "15-section Dyna brief draft"
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{workspace_id}/dyna/brief/section": {
+      "post": {
+        "operationId": "regenerateDynaBriefSection",
+        "responses": {
+          "200": {
+            "description": "Regenerated brief section"
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{workspace_id}/goals": {
+      "post": {
+        "operationId": "createBrandGoal",
+        "responses": {
+          "201": {
+            "description": "SMART goal created"
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{workspace_id}/insights": {
+      "get": {
+        "operationId": "getBrandInsights",
+        "responses": {
+          "200": {
+            "description": "27 Brand metrics with live values"
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{workspace_id}/jobs/{job_id}/approve": {
+      "post": {
+        "operationId": "approveJobAndRelease",
+        "responses": {
+          "200": {
+            "description": "Approved and released"
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{workspace_id}/jobs/{job_id}/dispute": {
+      "post": {
+        "operationId": "openJobDispute",
+        "responses": {
+          "201": {
+            "description": "Pre-approval dispute opened"
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{workspace_id}/jobs/{job_id}/fund-m2": {
+      "post": {
+        "operationId": "fundJobM2",
+        "responses": {
+          "200": {
+            "description": "2/3 milestone funded"
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{workspace_id}/jobs/{job_id}/fund-m3": {
+      "post": {
+        "operationId": "fundJobM3",
+        "responses": {
+          "200": {
+            "description": "Final 1/3 funded"
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{workspace_id}/jobs/{job_id}/revision": {
+      "post": {
+        "operationId": "requestJobRevision",
+        "responses": {
+          "201": {
+            "description": "Timestamped revision requested"
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{workspace_id}/members": {
+      "post": {
+        "operationId": "addWorkspaceMember",
+        "responses": {
+          "201": {
+            "description": "Workspace member invited"
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{workspace_id}/overview": {
+      "get": {
+        "operationId": "getWorkspaceOverview",
+        "responses": {
+          "200": {
+            "description": "Workspace overview and jobs"
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{workspace_id}/publications/{publication_id}/results": {
+      "post": {
+        "operationId": "recordAssetResult",
+        "responses": {
+          "201": {
+            "description": "Created"
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{workspace_id}/qualifier": {
+      "post": {
+        "operationId": "runBriefQualifier",
+        "responses": {
+          "200": {
+            "description": "Brief Qualifier score and Dyna sections"
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{workspace_id}/results": {
+      "get": {
+        "operationId": "listWorkspaceResults",
+        "responses": {
+          "200": {
+            "description": "Assets and publications"
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{workspace_id}/results/import/preview": {
+      "post": {
+        "operationId": "previewResultsCsvImport",
+        "responses": {
+          "200": {
+            "description": "Preview"
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{workspace_id}/shipping": {
+      "get": {
+        "operationId": "listBrandShipping",
+        "responses": {
+          "200": {
+            "description": "Status and tracking only"
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{workspace_id}/threads/ask-dynamisia": {
+      "post": {
+        "operationId": "openBrandAskDynamisia",
+        "responses": {
+          "201": {
+            "description": "Relay opened"
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{workspace_id}/threads/{thread_id}/messages": {
+      "post": {
+        "operationId": "sendBrandMessage",
+        "responses": {
+          "201": {
+            "description": "Message sent"
+          }
+        }
+      }
+    },
+    "/healthz": {
+      "get": {
+        "operationId": "healthz",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "description": "Local customer API (TEC-PORT-1)",
+      "url": "http://127.0.0.1:9000"
+    }
+  ]
+}

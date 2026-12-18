@@ -1,0 +1,35 @@
+[package]
+name = "api"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+ai = { path = "../ai" }
+app = { path = "../app" }
+auth = { path = "../auth" }
+axum.workspace = true
+base64.workspace = true
+chrono.workspace = true
+common = { path = "../common" }
+content = { path = "../content" }
+db = { path = "../db" }
+documents = { path = "../documents" }
+domain = { path = "../domain" }
+hmac.workspace = true
+http.workspace = true
+masking = { path = "../masking" }
+payments = { path = "../payments" }
+rand.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha1.workspace = true
+shipping = { path = "../shipping" }
+sqlx.workspace = true
+storage = { path = "../storage" }
+subtle.workspace = true
+tokio.workspace = true
+tower.workspace = true
+tower-http.workspace = true
+tracing.workspace = true
+uuid.workspace = true

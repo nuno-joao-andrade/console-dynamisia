@@ -1,0 +1,4 @@
+name: projects/{{PROJECT_ID}}/policies/iam.disableServiceAccountKeyCreation
+spec:
+  rules:
+    - enforce: true

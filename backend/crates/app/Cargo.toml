@@ -1,0 +1,23 @@
+[package]
+name = "app"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+ai = { path = "../ai" }
+auth = { path = "../auth" }
+chrono.workspace = true
+common = { path = "../common" }
+content = { path = "../content" }
+db = { path = "../db" }
+documents = { path = "../documents" }
+domain = { path = "../domain" }
+masking = { path = "../masking" }
+notifications = { path = "../notifications" }
+payments = { path = "../payments" }
+serde.workspace = true
+serde_json.workspace = true
+shipping = { path = "../shipping" }
+sqlx.workspace = true
+storage = { path = "../storage" }
+uuid.workspace = true

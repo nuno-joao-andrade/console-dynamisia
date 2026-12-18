@@ -1,0 +1,2800 @@
+{
+  "info": {
+    "title": "Dynamisia Back Office API (/admin/api/*)",
+    "version": "2026-12-02"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/admin/api/access-requests": {
+      "post": {
+        "operationId": "BKO-V27-011",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden or CSRF required"
+          }
+        },
+        "x-spec-version": "v2.7"
+      }
+    },
+    "/admin/api/access-requests/{id}/resolve": {
+      "post": {
+        "operationId": "BKO-V27-012",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden or CSRF required"
+          }
+        },
+        "x-spec-version": "v2.7"
+      }
+    },
+    "/admin/api/agencies": {
+      "get": {
+        "operationId": "BKO-API-037",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 10,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/agencies/:id": {
+      "get": {
+        "operationId": "BKO-API-038",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 10,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/agencies/:id/account-manager": {
+      "patch": {
+        "operationId": "BKO-API-039",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 10,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/agencies/:id/delegations/:did/suspend": {
+      "post": {
+        "operationId": "BKO-API-040",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 11,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/ai-requests": {
+      "get": {
+        "operationId": "BKO-API-120",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 54,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/approval-requests": {
+      "get": {
+        "operationId": "BKO-API-078",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 31,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/approval-requests/:id/approve": {
+      "post": {
+        "operationId": "BKO-API-014",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 31,
+        "x-step-up": "money",
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/approval-requests/:id/reject": {
+      "post": {
+        "operationId": "BKO-API-079",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 31,
+        "x-step-up": "money",
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/audit-events": {
+      "get": {
+        "operationId": "BKO-API-114",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 52,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/audit-events/exports": {
+      "post": {
+        "operationId": "BKO-API-115",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 53,
+        "x-step-up": "reveals_exports",
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/audit-events/integrity": {
+      "get": {
+        "operationId": "BKO-API-116",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 53,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/auth/step-up": {
+      "post": {
+        "operationId": "BKO-API-019",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 0,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/broadcasts": {
+      "get": {
+        "operationId": "BKO-API-090",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 61,
+        "x-step-up": null,
+        "x-two-person": "none"
+      },
+      "post": {
+        "operationId": "BKO-API-016",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 61,
+        "x-step-up": null,
+        "x-two-person": "broadcast_over500"
+      }
+    },
+    "/admin/api/broadcasts/preview": {
+      "post": {
+        "operationId": "BKO-API-089",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 61,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/campaigns": {
+      "get": {
+        "operationId": "BKO-API-041",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 12,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/campaigns/:id": {
+      "get": {
+        "operationId": "BKO-API-042",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 12,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/campaigns/:id/cancel": {
+      "post": {
+        "operationId": "BKO-API-044",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 13,
+        "x-step-up": "money",
+        "x-two-person": "money_threshold"
+      }
+    },
+    "/admin/api/campaigns/:id/managed-shortlist/deliver": {
+      "post": {
+        "operationId": "BKO-API-024",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 3,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/campaigns/:id/managed-shortlist/items": {
+      "post": {
+        "operationId": "BKO-API-023",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 3,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/campaigns/:id/pause": {
+      "post": {
+        "operationId": "BKO-API-043",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 13,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/campaigns/{id}/manage": {
+      "post": {
+        "operationId": "BKO-V27-002",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden or CSRF required"
+          }
+        },
+        "x-spec-version": "v2.7"
+      }
+    },
+    "/admin/api/campaigns/{id}/review": {
+      "post": {
+        "operationId": "BKO-V27-001",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden or CSRF required"
+          }
+        },
+        "x-spec-version": "v2.7"
+      }
+    },
+    "/admin/api/challenges": {
+      "get": {
+        "operationId": "BKO-API-098",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 44,
+        "x-step-up": null,
+        "x-two-person": "none"
+      },
+      "post": {
+        "operationId": "BKO-API-099",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 44,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/community/posts": {
+      "get": {
+        "operationId": "BKO-API-096",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 43,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/community/posts/:id/moderate": {
+      "post": {
+        "operationId": "BKO-API-097",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 43,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/config": {
+      "get": {
+        "operationId": "BKO-API-106",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 49,
+        "x-step-up": null,
+        "x-two-person": "none"
+      },
+      "put": {
+        "operationId": "BKO-API-018",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 49,
+        "x-step-up": "config_content",
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/config/releases/:id/rollback": {
+      "post": {
+        "operationId": "BKO-API-107",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 63,
+        "x-step-up": "config_content",
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/content-results": {
+      "get": {
+        "operationId": "BKO-API-136",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 1,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/content/glossary": {
+      "get": {
+        "operationId": "BKO-API-130",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 67,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/content/legal-versions": {
+      "post": {
+        "operationId": "BKO-API-132",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 67,
+        "x-step-up": "config_content",
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/content/releases": {
+      "post": {
+        "operationId": "BKO-API-128",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 68,
+        "x-step-up": null,
+        "x-two-person": "sensitive_cms"
+      }
+    },
+    "/admin/api/content/releases/:id/rollback": {
+      "post": {
+        "operationId": "BKO-API-129",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 68,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/content/strings": {
+      "get": {
+        "operationId": "BKO-API-125",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 66,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/content/strings/:key": {
+      "patch": {
+        "operationId": "BKO-API-126",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 66,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/content/term-renames": {
+      "post": {
+        "operationId": "BKO-API-131",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 67,
+        "x-step-up": "config_content",
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/content/translations/ai-draft": {
+      "post": {
+        "operationId": "BKO-API-127",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 66,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/creators": {
+      "get": {
+        "operationId": "BKO-API-026",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 56,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/creators/:id": {
+      "get": {
+        "operationId": "BKO-API-027",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 56,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/creators/:id/ban": {
+      "post": {
+        "operationId": "BKO-API-030",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 27,
+        "x-step-up": "destructive_moderation",
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/creators/:id/flags": {
+      "post": {
+        "operationId": "BKO-API-028",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 5,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/creators/:id/inspector": {
+      "get": {
+        "operationId": "BKO-API-025",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 6,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/creators/:id/suspension": {
+      "post": {
+        "operationId": "BKO-API-029",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 5,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/creators/:id/verification": {
+      "post": {
+        "operationId": "BKO-API-005",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 4,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/deliverables": {
+      "get": {
+        "operationId": "BKO-API-050",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 16,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/deliverables/:id": {
+      "get": {
+        "operationId": "BKO-API-051",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 16,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/deliverables/:id/clear": {
+      "post": {
+        "operationId": "BKO-API-053",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 16,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/deliverables/:id/return": {
+      "post": {
+        "operationId": "BKO-API-052",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 17,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/disputes": {
+      "get": {
+        "operationId": "BKO-API-054",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 19,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/disputes/:id": {
+      "get": {
+        "operationId": "BKO-API-055",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 19,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/disputes/:id/confirmations": {
+      "post": {
+        "operationId": "BKO-API-012",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 22,
+        "x-step-up": "money",
+        "x-two-person": "money_threshold"
+      }
+    },
+    "/admin/api/disputes/:id/export.pdf": {
+      "get": {
+        "operationId": "BKO-API-058",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 23,
+        "x-step-up": "reveals_exports",
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/disputes/:id/proposal": {
+      "post": {
+        "operationId": "BKO-API-056",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 20,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/disputes/:id/second-review": {
+      "post": {
+        "operationId": "BKO-API-057",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 21,
+        "x-step-up": "money",
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/feature-flags/:key": {
+      "put": {
+        "operationId": "BKO-API-108",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 50,
+        "x-step-up": "config_content",
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/finance/chargebacks": {
+      "get": {
+        "operationId": "BKO-API-074",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 47,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/finance/chargebacks/:id/evidence": {
+      "post": {
+        "operationId": "BKO-API-075",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 47,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/finance/fx-rates": {
+      "get": {
+        "operationId": "BKO-API-080",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 62,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/finance/ledger": {
+      "get": {
+        "operationId": "BKO-API-067",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 29,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/finance/ledger/adjustments": {
+      "post": {
+        "operationId": "BKO-API-068",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 30,
+        "x-step-up": "money",
+        "x-two-person": "money_threshold"
+      }
+    },
+    "/admin/api/finance/managed-funds": {
+      "get": {
+        "operationId": "BKO-API-076",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 33,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/finance/manual-payouts": {
+      "get": {
+        "operationId": "BKO-API-071",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 32,
+        "x-step-up": null,
+        "x-two-person": "none"
+      },
+      "post": {
+        "operationId": "BKO-API-072",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 32,
+        "x-step-up": "money",
+        "x-two-person": "money_threshold"
+      }
+    },
+    "/admin/api/finance/manual-payouts/:id": {
+      "patch": {
+        "operationId": "BKO-API-073",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 32,
+        "x-step-up": "money",
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/finance/payments": {
+      "get": {
+        "operationId": "BKO-API-066",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 29,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/finance/reconciliation": {
+      "get": {
+        "operationId": "BKO-API-013",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 35,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/finance/reconciliation/failures/:id/resolve": {
+      "post": {
+        "operationId": "BKO-API-077",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 35,
+        "x-step-up": "money",
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/finance/refunds": {
+      "post": {
+        "operationId": "BKO-API-069",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 30,
+        "x-step-up": "money",
+        "x-two-person": "money_threshold"
+      }
+    },
+    "/admin/api/finance/releases/:id/retry": {
+      "post": {
+        "operationId": "BKO-API-070",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 30,
+        "x-step-up": "money",
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/growth/referrals": {
+      "get": {
+        "operationId": "BKO-API-102",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 46,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/help/articles": {
+      "get": {
+        "operationId": "BKO-API-093",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 42,
+        "x-step-up": null,
+        "x-two-person": "none"
+      },
+      "post": {
+        "operationId": "BKO-API-094",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 42,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/help/articles/:id": {
+      "patch": {
+        "operationId": "BKO-API-095",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 42,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/impersonations": {
+      "post": {
+        "operationId": "BKO-API-017",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 48,
+        "x-step-up": "roles_security",
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/impersonations/:id": {
+      "delete": {
+        "operationId": "BKO-API-121",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 48,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/jobs": {
+      "get": {
+        "operationId": "BKO-API-045",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 14,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/jobs/:id": {
+      "get": {
+        "operationId": "BKO-API-046",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 14,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/jobs/:id/deadline": {
+      "post": {
+        "operationId": "BKO-API-047",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 15,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/jobs/:id/force-transition": {
+      "post": {
+        "operationId": "BKO-API-049",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 58,
+        "x-step-up": "destructive_moderation",
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/jobs/:id/review-escalation": {
+      "post": {
+        "operationId": "BKO-API-048",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 18,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/jobs/{id}/review-manage": {
+      "post": {
+        "operationId": "BKO-V27-003",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden or CSRF required"
+          }
+        },
+        "x-spec-version": "v2.7"
+      }
+    },
+    "/admin/api/leads": {
+      "get": {
+        "operationId": "BKO-API-103",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 60,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/matching/board": {
+      "get": {
+        "operationId": "BKO-V27-004",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden or CSRF required"
+          }
+        },
+        "x-spec-version": "v2.7"
+      }
+    },
+    "/admin/api/matching/board/match": {
+      "post": {
+        "operationId": "BKO-V27-005",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden or CSRF required"
+          }
+        },
+        "x-spec-version": "v2.7"
+      }
+    },
+    "/admin/api/matching/campaigns/:id/candidates": {
+      "get": {
+        "operationId": "BKO-API-003",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 3,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/matching/decisions": {
+      "post": {
+        "operationId": "BKO-API-004",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 3,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/matching/decisions/:id/undo": {
+      "post": {
+        "operationId": "BKO-API-022",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 3,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/matching/queue": {
+      "get": {
+        "operationId": "BKO-API-002",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 2,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/me": {
+      "get": {
+        "operationId": "BKO-API-020",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 0,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/metrics": {
+      "get": {
+        "operationId": "BKO-API-117",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 1,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/metrics/:key/series": {
+      "get": {
+        "operationId": "BKO-API-118",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 1,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/metrics/exports": {
+      "post": {
+        "operationId": "BKO-API-119",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 1,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/metrics/groups": {
+      "get": {
+        "operationId": "BKO-V27-009",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden or CSRF required"
+          }
+        },
+        "x-spec-version": "v2.7"
+      }
+    },
+    "/admin/api/overview/north-star": {
+      "get": {
+        "operationId": "BKO-API-001",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 1,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/payout-now/{id}/process": {
+      "post": {
+        "operationId": "BKO-V27-010",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden or CSRF required"
+          }
+        },
+        "x-spec-version": "v2.7"
+      }
+    },
+    "/admin/api/pilot/daily": {
+      "get": {
+        "operationId": "BKO-API-133",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 1,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/pilot/report/export": {
+      "get": {
+        "operationId": "BKO-API-137",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 69,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/pilot/review-entries": {
+      "post": {
+        "operationId": "BKO-API-134",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 69,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/pilot/targets/:metric_key": {
+      "put": {
+        "operationId": "BKO-API-135",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 70,
+        "x-step-up": "config_content",
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/qualifier/briefs": {
+      "get": {
+        "operationId": "BKO-API-091",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 41,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/qualifier/briefs/:id/review": {
+      "post": {
+        "operationId": "BKO-API-092",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 41,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/reveals": {
+      "post": {
+        "operationId": "BKO-API-021",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 0,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/safety/cases": {
+      "get": {
+        "operationId": "BKO-API-010",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 25,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/safety/cases/:id": {
+      "get": {
+        "operationId": "BKO-API-062",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 25,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/safety/cases/:id/actions": {
+      "post": {
+        "operationId": "BKO-API-011",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 26,
+        "x-step-up": "destructive_moderation",
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/safety/under-18": {
+      "get": {
+        "operationId": "BKO-API-063",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 28,
+        "x-step-up": null,
+        "x-two-person": "none"
+      },
+      "post": {
+        "operationId": "BKO-API-064",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 28,
+        "x-step-up": "destructive_moderation",
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/safety/under-18/:id": {
+      "delete": {
+        "operationId": "BKO-API-065",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 28,
+        "x-step-up": "destructive_moderation",
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/search": {
+      "get": {
+        "operationId": "BKO-API-123",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 0,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/shipping/tasks": {
+      "get": {
+        "operationId": "BKO-API-008",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 24,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/shipping/tasks/:id": {
+      "get": {
+        "operationId": "BKO-API-059",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 24,
+        "x-step-up": null,
+        "x-two-person": "none"
+      },
+      "patch": {
+        "operationId": "BKO-API-009",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 24,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/shipping/tasks/:id/incident": {
+      "post": {
+        "operationId": "BKO-API-060",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 24,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/shipping/tasks/:id/quote": {
+      "post": {
+        "operationId": "BKO-API-124",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 24,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/shipping/tasks/:id/replacement": {
+      "post": {
+        "operationId": "BKO-API-061",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 24,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/shop/products": {
+      "get": {
+        "operationId": "BKO-API-100",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 45,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/shop/products/:id/decision": {
+      "post": {
+        "operationId": "BKO-API-101",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 45,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/staff": {
+      "get": {
+        "operationId": "BKO-API-109",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 51,
+        "x-step-up": null,
+        "x-two-person": "none"
+      },
+      "post": {
+        "operationId": "BKO-API-110",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 51,
+        "x-step-up": "roles_security",
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/staff/:id/disable": {
+      "post": {
+        "operationId": "BKO-API-112",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 51,
+        "x-step-up": "roles_security",
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/staff/:id/mfa-reset": {
+      "post": {
+        "operationId": "BKO-API-113",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 51,
+        "x-step-up": "roles_security",
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/staff/:id/roles": {
+      "patch": {
+        "operationId": "BKO-API-111",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 51,
+        "x-step-up": "roles_security",
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/stream": {
+      "get": {
+        "operationId": "BKO-API-122",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 0,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/support/canned-replies": {
+      "get": {
+        "operationId": "BKO-API-085",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 39,
+        "x-step-up": null,
+        "x-two-person": "none"
+      },
+      "post": {
+        "operationId": "BKO-API-086",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 39,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/support/tickets": {
+      "get": {
+        "operationId": "BKO-API-081",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 38,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/support/tickets/:id": {
+      "get": {
+        "operationId": "BKO-API-082",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 38,
+        "x-step-up": null,
+        "x-two-person": "none"
+      },
+      "patch": {
+        "operationId": "BKO-API-084",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 38,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/support/tickets/:id/reply": {
+      "post": {
+        "operationId": "BKO-API-083",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 38,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/tasks": {
+      "get": {
+        "operationId": "BKO-API-104",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 57,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/tasks/:id": {
+      "patch": {
+        "operationId": "BKO-API-105",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 57,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/team-insights": {
+      "get": {
+        "operationId": "BKO-V27-007",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden or CSRF required"
+          }
+        },
+        "x-spec-version": "v2.7"
+      },
+      "post": {
+        "operationId": "BKO-V27-008",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden or CSRF required"
+          }
+        },
+        "x-spec-version": "v2.7"
+      }
+    },
+    "/admin/api/threads": {
+      "get": {
+        "operationId": "BKO-API-087",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 36,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/threads/:id/join": {
+      "post": {
+        "operationId": "BKO-API-088",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 36,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/threads/:id/messages": {
+      "post": {
+        "operationId": "BKO-API-015",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 36,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/usage": {
+      "get": {
+        "operationId": "BKO-V27-006",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden or CSRF required"
+          }
+        },
+        "x-spec-version": "v2.7"
+      }
+    },
+    "/admin/api/workspaces": {
+      "get": {
+        "operationId": "BKO-API-031",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 7,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/workspaces/:id": {
+      "get": {
+        "operationId": "BKO-API-032",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 7,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/workspaces/:id/account-manager": {
+      "patch": {
+        "operationId": "BKO-API-033",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 7,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/workspaces/:id/allocations": {
+      "post": {
+        "operationId": "BKO-API-007",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 34,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/workspaces/:id/flags": {
+      "post": {
+        "operationId": "BKO-API-035",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 8,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/workspaces/:id/fund-deposits": {
+      "post": {
+        "operationId": "BKO-API-006",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 33,
+        "x-step-up": "money",
+        "x-two-person": "money_threshold"
+      }
+    },
+    "/admin/api/workspaces/:id/notes": {
+      "post": {
+        "operationId": "BKO-API-034",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 8,
+        "x-step-up": null,
+        "x-two-person": "none"
+      }
+    },
+    "/admin/api/workspaces/:id/ownership-transfer": {
+      "post": {
+        "operationId": "BKO-API-036",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated or step_up_required"
+          },
+          "403": {
+            "description": "Forbidden or CSRF/MFA required"
+          }
+        },
+        "x-bko-matrix-row": 9,
+        "x-step-up": "roles_security",
+        "x-two-person": "none"
+      }
+    }
+  },
+  "servers": [
+    {
+      "description": "Local Back Office API (TEC-PORT-1)",
+      "url": "http://127.0.0.1:9001"
+    }
+  ]
+}

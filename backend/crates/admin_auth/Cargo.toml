@@ -1,0 +1,11 @@
+[package]
+name = "admin_auth"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+chrono.workspace = true
+common = { path = "../common" }
+serde.workspace = true
+serde_json.workspace = true
+uuid.workspace = true

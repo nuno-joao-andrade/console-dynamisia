@@ -1,0 +1,24 @@
+# Local TLS certificates & private keys (never commit)
+/certificates/
+*.pem
+*.key
+*.p12
+*.pfx
+*service-account*.json
+*service_account*.json
+*.credentials.json
+
+# Local environment secrets
+.env
+.env.local
+.env.*.local
+
+# Build & dependency artifacts
+/.pnpm-store/
+/backend/target/
+/frontend/node_modules/
+/frontend/dist/
+node_modules/
+dist/
+*.log
+.DS_Store

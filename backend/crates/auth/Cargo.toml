@@ -1,0 +1,14 @@
+[package]
+name = "auth"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+argon2.workspace = true
+chrono.workspace = true
+common = { path = "../common" }
+jsonwebtoken.workspace = true
+rand.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+uuid.workspace = true
