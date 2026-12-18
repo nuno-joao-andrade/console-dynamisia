@@ -911,7 +911,7 @@ export function CustomerApp() {
     clearSessionScopedState();
     clearAllToasts();
     setSession(null);
-    navigateHash('#/');
+    navigateHash('#/login');
   };
 
   const handleSwitchWorkspace = async (wid: string) => {
@@ -1006,7 +1006,23 @@ export function CustomerApp() {
     );
   }
 
-  // Render PublicPages if signed out OR visiting an explicit public marketing/help/legal sub-route (never root '/' while signed in)
+  // Render auth/legal PublicPages if signed out (first page is always Login), or explicit legal/help sub-route when signed in
+  const isUnauthAllowedRoute = (r: string): boolean => {
+    const c = r.split('?')[0];
+    return (
+      c === '/login' ||
+      c === '/signup' ||
+      c === '/reset' ||
+      c === '/forgot-password' ||
+      c === '/reset-password' ||
+      c === '/legal/terms' ||
+      c === '/legal/privacy' ||
+      c === '/legal/cookies' ||
+      c === '/terms' ||
+      c === '/privacy' ||
+      c === '/cookies'
+    );
+  };
   if (
     !session ||
     (isPublicRoute(route) &&
@@ -1014,7 +1030,7 @@ export function CustomerApp() {
       cleanRoute !== '/login' &&
       cleanRoute !== '/signup')
   ) {
-    const pubRoute = !session && !isPublicRoute(route) ? '/login' : route;
+    const pubRoute = !session && !isUnauthAllowedRoute(route) ? '/login' : route;
     return (
       <PublicPages
         route={pubRoute}

@@ -209,10 +209,12 @@ export function PublicPages({
         <div className="auth">
           <aside className="aside">
             <div className="between">
-              <CanopyBrandMark mode={authRole} />
-              <button type="button" className="btn sm" onClick={() => onNavigateHash('#/')}>
+              <a href="https://dynamisia.com" style={{ textDecoration: 'none' }}>
+                <CanopyBrandMark mode={authRole} />
+              </a>
+              <a href="https://dynamisia.com" className="btn sm">
                 {t('auth.back_public')}
-              </button>
+              </a>
             </div>
             <div className="stack">
               <h2 style={{ maxWidth: '18ch' }}>
@@ -344,9 +346,9 @@ export function PublicPages({
               <div className="stack" style={{ width: '100%', maxWidth: 460 }}>
                 <div className="between">
                   <h1>{isSignup ? t('auth.signup.title') : t('auth.login.title')}</h1>
-                  <button type="button" className="btn sm" onClick={() => onNavigateHash('#/')}>
+                  <a href="https://dynamisia.com" className="btn sm">
                     {t('auth.back_public')}
-                  </button>
+                  </a>
                 </div>
 
                 <form className="stack" onSubmit={handleAuthSubmit}>
