@@ -9,6 +9,7 @@ app = { path = "../app" }
 auth = { path = "../auth" }
 axum.workspace = true
 base64.workspace = true
+bytes.workspace = true
 chrono.workspace = true
 common = { path = "../common" }
 content = { path = "../content" }
@@ -17,7 +18,9 @@ documents = { path = "../documents" }
 domain = { path = "../domain" }
 hmac.workspace = true
 http.workspace = true
+lettre.workspace = true
 masking = { path = "../masking" }
+once_cell.workspace = true
 payments = { path = "../payments" }
 rand.workspace = true
 reqwest.workspace = true

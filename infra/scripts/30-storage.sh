@@ -110,6 +110,26 @@ run_cmd gcloud storage buckets update "gs://${BUCKET_AUDIT_ARCHIVE}" \
   --project="${PROJECT_ID}" \
   --quiet
 
+# 7. email-templates (EU dual-region, strictly private behind backend for SMTPS HTML templates)
+BUCKET_EMAIL_TEMPLATES="${BUCKET_EMAIL_TEMPLATES:-${PROJECT_ID}-email-templates}"
+ensure_bucket "${BUCKET_EMAIL_TEMPLATES}" "${STORAGE_DUAL_REGION}" "${SOFT_DELETE_DURATION}"
+run_cmd gcloud storage buckets update "gs://${BUCKET_EMAIL_TEMPLATES}" \
+  --clear-cors \
+  --public-access-prevention \
+  --uniform-bucket-level-access \
+  --project="${PROJECT_ID}" \
+  --quiet
+
+if [[ -d "${SCRIPT_DIR}/../email-templates" ]]; then
+  log_info "Syncing HTML email templates to gs://${BUCKET_EMAIL_TEMPLATES}/"
+  run_cmd gcloud storage cp \
+    "${SCRIPT_DIR}/../email-templates/"*.html \
+    "gs://${BUCKET_EMAIL_TEMPLATES}/" \
+    --cache-control="no-cache" \
+    --project="${PROJECT_ID}" \
+    --quiet
+fi
+
 if [[ "${LOCK_AUDIT_BUCKET}" == "true" ]]; then
   ALREADY_LOCKED="False"
   if [[ "${DRY_RUN}" != "1" ]]; then
@@ -152,8 +172,14 @@ bind_bucket_role() {
 bind_bucket_role "${BUCKET_STATIC}" "serviceAccount:${SA_CI_EMAIL}" "roles/storage.objectAdmin"
 bind_bucket_role "${BUCKET_STATIC}" "serviceAccount:${SA_WORKER_EMAIL}" "roles/storage.objectAdmin"
 
-# public-media: worker promotes/deletes public_profile media and public help images (TEC-STA-4)
+# public-media: api & worker upload/stream/delete user media behind /api/v1/media/* (never publicly exposed)
+bind_bucket_role "${BUCKET_PUBLIC_MEDIA}" "serviceAccount:${SA_API_EMAIL}" "roles/storage.objectAdmin"
 bind_bucket_role "${BUCKET_PUBLIC_MEDIA}" "serviceAccount:${SA_WORKER_EMAIL}" "roles/storage.objectAdmin"
+
+# email-templates: strictly private behind backend; api & worker read templates, CI updates templates
+bind_bucket_role "${BUCKET_EMAIL_TEMPLATES}" "serviceAccount:${SA_API_EMAIL}" "roles/storage.objectViewer"
+bind_bucket_role "${BUCKET_EMAIL_TEMPLATES}" "serviceAccount:${SA_WORKER_EMAIL}" "roles/storage.objectViewer"
+bind_bucket_role "${BUCKET_EMAIL_TEMPLATES}" "serviceAccount:${SA_CI_EMAIL}" "roles/storage.objectAdmin"
 
 # uploads-quarantine: api creates resumable upload sessions; worker writes inbound email attachments; scan reads/deletes
 bind_bucket_role "${BUCKET_QUARANTINE}" "serviceAccount:${SA_API_EMAIL}" "roles/storage.objectCreator"

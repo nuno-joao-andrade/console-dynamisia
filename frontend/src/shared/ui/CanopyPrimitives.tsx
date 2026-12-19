@@ -905,25 +905,34 @@ export function PortfolioThumb({
   posterUrl?: string | null;
   aspectRatio?: string | null;
 }) {
+  const [loadError, setLoadError] = useState(false);
+  const [retryNonce, setRetryNonce] = useState(0);
+
   const dur =
     durationSeconds && durationSeconds > 0
       ? `${Math.floor(durationSeconds / 60)}:${String(durationSeconds % 60).padStart(2, '0')}`
       : null;
   const trimmedUrl = typeof mediaUrl === 'string' && mediaUrl.trim() ? mediaUrl.trim() : null;
   const kindLower = String(mediaKind || '').toLowerCase();
-  const isVideo =
-    Boolean(trimmedUrl) &&
-    (kindLower === 'video' ||
-      kindLower.startsWith('video/') ||
-      /\.(mp4|mov|webm|m4v)(\?|$)/i.test(trimmedUrl!) ||
-      trimmedUrl!.startsWith('data:video/'));
   const isImage =
     Boolean(trimmedUrl) &&
-    !isVideo &&
     (kindLower === 'image' ||
       kindLower.startsWith('image/') ||
       /\.(png|jpe?g|webp|gif)(\?|$)/i.test(trimmedUrl!) ||
       trimmedUrl!.startsWith('data:image/'));
+  const isVideo =
+    Boolean(trimmedUrl) &&
+    !isImage &&
+    (kindLower === 'video' ||
+      kindLower.startsWith('video/') ||
+      /\.(mp4|mov|webm|m4v)(\?|$)/i.test(trimmedUrl!) ||
+      trimmedUrl!.startsWith('data:video/') ||
+      trimmedUrl!.startsWith('/api/v1/media/'));
+
+  const effectiveUrl =
+    trimmedUrl && retryNonce > 0
+      ? `${trimmedUrl}${trimmedUrl.includes('?') ? '&' : '?'}r=${retryNonce}`
+      : trimmedUrl;
 
   return (
     <div
@@ -934,15 +943,18 @@ export function PortfolioThumb({
         overflow: 'hidden',
       }}
     >
-      {isVideo && trimmedUrl ? (
+      {isVideo && effectiveUrl && !loadError ? (
         <video
-          src={trimmedUrl}
+          key={`${effectiveUrl}-${retryNonce}`}
+          src={effectiveUrl}
           poster={posterUrl || undefined}
           controls={!mini}
           playsInline
           muted={mini}
           preload="metadata"
           aria-label={title}
+          onLoadedData={() => setLoadError(false)}
+          onError={() => setLoadError(true)}
           style={{
             position: 'absolute',
             inset: 0,
@@ -952,10 +964,13 @@ export function PortfolioThumb({
             borderRadius: 'inherit',
           }}
         />
-      ) : isImage && trimmedUrl ? (
+      ) : isImage && effectiveUrl && !loadError ? (
         <img
-          src={trimmedUrl}
+          key={`${effectiveUrl}-${retryNonce}`}
+          src={effectiveUrl}
           alt={title}
+          onLoad={() => setLoadError(false)}
+          onError={() => setLoadError(true)}
           style={{
             position: 'absolute',
             inset: 0,
@@ -965,6 +980,42 @@ export function PortfolioThumb({
             borderRadius: 'inherit',
           }}
         />
+      ) : null}
+      {loadError && trimmedUrl ? (
+        <div
+          role="alert"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            zIndex: 3,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: 8,
+            padding: 12,
+            background: 'rgba(15, 23, 42, 0.9)',
+            color: '#F8FAFC',
+            textAlign: 'center',
+          }}
+        >
+          <span className="tiny" style={{ color: '#FDE68A', fontWeight: 600 }}>
+            {'Video could not be loaded'}
+          </span>
+          {!mini && (
+            <button
+              type="button"
+              className="btn sm"
+              onClick={(e) => {
+                e.stopPropagation();
+                setLoadError(false);
+                setRetryNonce((n) => n + 1);
+              }}
+            >
+              {'Retry playback'}
+            </button>
+          )}
+        </div>
       ) : null}
       {featured ? (
         <span className="tag gold" style={{ position: 'absolute', top: 8, left: 8, fontSize: 11, zIndex: 2 }}>

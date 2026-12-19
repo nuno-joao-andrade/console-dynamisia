@@ -38,7 +38,8 @@ FIELD_KMS_KEY="projects/${PROJECT_ID}/locations/${KMS_LOCATION}/keyRings/${KMS_K
 HMAC_KMS_KEY="projects/${PROJECT_ID}/locations/${KMS_LOCATION}/keyRings/${KMS_KEYRING}/cryptoKeys/${KMS_KEY_HMAC}"
 APP_IMAGE="${APP_IMAGE:-${REGION}-docker.pkg.dev/${PROJECT_ID}/${AR_REPO_NAME}/dynamisia:latest}"
 
-COMMON_ENV_VARS="ENV=${ENV_NAME},FIREBASE_PROJECT_ID=${PROJECT_ID},FIRESTORE_DATABASE_ID=${FIRESTORE_DATABASE_ID},PUBSUB_CONFIG_TOPIC=${PUBSUB_CONFIG_TOPIC},PUBSUB_ADMIN_TOPBAR_TOPIC=${PUBSUB_ADMIN_TOPBAR_TOPIC},GCS_BUCKET_STATIC=${BUCKET_STATIC},GCS_BUCKET_PUBLIC_MEDIA=${BUCKET_PUBLIC_MEDIA},GCS_BUCKET_QUARANTINE=${BUCKET_QUARANTINE},GCS_BUCKET_FILES=${BUCKET_FILES},GCS_BUCKET_EXPORTS=${BUCKET_EXPORTS},GCS_BUCKET_AUDIT_ARCHIVE=${BUCKET_AUDIT_ARCHIVE},KMS_FIELD_KEY=${FIELD_KMS_KEY},KMS_UNDER18_HMAC_KEY=${HMAC_KMS_KEY}"
+BUCKET_EMAIL_TEMPLATES="${BUCKET_EMAIL_TEMPLATES:-${PROJECT_ID}-email-templates}"
+COMMON_ENV_VARS="ENV=${ENV_NAME},FIREBASE_PROJECT_ID=${PROJECT_ID},FIRESTORE_DATABASE_ID=${FIRESTORE_DATABASE_ID},PUBSUB_CONFIG_TOPIC=${PUBSUB_CONFIG_TOPIC},PUBSUB_ADMIN_TOPBAR_TOPIC=${PUBSUB_ADMIN_TOPBAR_TOPIC},GCS_BUCKET_STATIC=${BUCKET_STATIC},GCS_BUCKET_PUBLIC_MEDIA=${BUCKET_PUBLIC_MEDIA},GCS_BUCKET_QUARANTINE=${BUCKET_QUARANTINE},GCS_BUCKET_FILES=${BUCKET_FILES},GCS_BUCKET_EXPORTS=${BUCKET_EXPORTS},GCS_BUCKET_AUDIT_ARCHIVE=${BUCKET_AUDIT_ARCHIVE},GCS_BUCKET_EMAIL_TEMPLATES=${BUCKET_EMAIL_TEMPLATES},SMTP_HOST=mail.dynamisia.com,SMTP_PORT=465,SMTP_USERNAME=tech@dynamisia.com,EMAIL_FROM=Dynamisia <tech@dynamisia.com>,KMS_FIELD_KEY=${FIELD_KMS_KEY},KMS_UNDER18_HMAC_KEY=${HMAC_KMS_KEY}"
 
 # 1. Build and push the multi-stage Rust container image via regional Cloud Build
 if [[ "${SKIP_IMAGE_BUILD:-0}" == "1" ]]; then
@@ -156,7 +157,7 @@ run_cmd gcloud run deploy "${API_SERVICE_NAME}" \
   --timeout="${API_TIMEOUT_SEC}" \
   --cpu-boost \
   --set-env-vars="${COMMON_ENV_VARS},RUN_MODE=serve,API_PORT=${API_PORT}" \
-  --set-secrets="DATABASE_URL=database-url-api:latest,CONTENT_TOKEN_HMAC_KEY=content-token-hmac-key:latest,STRIPE_SECRET_KEY=stripe-secret-key:latest,STRIPE_WEBHOOK_SECRET=stripe-webhook-secret:latest,ANTHROPIC_API_KEY=anthropic-api-key:latest,INBOUND_EMAIL_HMAC_KEY=inbound-email-hmac-key:latest,EMAIL_INBOUND_WEBHOOK_SECRET=email-inbound-webhook-secret:latest" \
+  --set-secrets="DATABASE_URL=database-url-api:latest,CONTENT_TOKEN_HMAC_KEY=content-token-hmac-key:latest,STRIPE_SECRET_KEY=stripe-secret-key:latest,STRIPE_WEBHOOK_SECRET=stripe-webhook-secret:latest,ANTHROPIC_API_KEY=anthropic-api-key:latest,INBOUND_EMAIL_HMAC_KEY=inbound-email-hmac-key:latest,EMAIL_INBOUND_WEBHOOK_SECRET=email-inbound-webhook-secret:latest,SMTP_PASSWORD=smtp-password:latest" \
   --project="${PROJECT_ID}" \
   --quiet
 
@@ -202,7 +203,7 @@ run_cmd gcloud run deploy "${WORKER_SERVICE_NAME}" \
   --max-instances="${WORKER_MAX_INSTANCES}" \
   --timeout=900 \
   --set-env-vars="${COMMON_ENV_VARS},RUN_MODE=worker,WORKER_PORT=${WORKER_PORT}" \
-  --set-secrets="DATABASE_URL=database-url-worker:latest,AUDIT_SIGN_HMAC_KEY=audit-sign-hmac-key:latest,INBOUND_EMAIL_HMAC_KEY=inbound-email-hmac-key:latest,STRIPE_SECRET_KEY=stripe-secret-key:latest,STRIPE_WEBHOOK_SECRET=stripe-webhook-secret:latest,ANTHROPIC_API_KEY=anthropic-api-key:latest,EMAIL_PROVIDER_API_KEY=email-provider-api-key:latest" \
+  --set-secrets="DATABASE_URL=database-url-worker:latest,AUDIT_SIGN_HMAC_KEY=audit-sign-hmac-key:latest,INBOUND_EMAIL_HMAC_KEY=inbound-email-hmac-key:latest,STRIPE_SECRET_KEY=stripe-secret-key:latest,STRIPE_WEBHOOK_SECRET=stripe-webhook-secret:latest,ANTHROPIC_API_KEY=anthropic-api-key:latest,EMAIL_PROVIDER_API_KEY=email-provider-api-key:latest,SMTP_PASSWORD=smtp-password:latest" \
   --project="${PROJECT_ID}" \
   --quiet
 

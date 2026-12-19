@@ -100,6 +100,12 @@ pub(crate) async fn require_creator_session(
 /// Seed global Academy tracks, Challenges, peer Creator Shop listings, and rich Creator demo records
 /// for `ines@example.com` idempotently so all 6 Creator sections (`CRT-01..CRT-33`) are populated.
 pub async fn ensure_creator_demo_seed(pool: &PgPool) -> Result<(), AppError> {
+    if std::env::var("ENV")
+        .map(|v| v.eq_ignore_ascii_case("prod") || v.eq_ignore_ascii_case("production"))
+        .unwrap_or(false)
+    {
+        return Ok(());
+    }
     // 1. Global Academy tracks (CRT-11..12)
     let track_count: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM academy_tracks")
         .fetch_one(pool)
@@ -717,7 +723,7 @@ pub async fn get_creator_workspace(State(st): State<ApiState>, headers: HeaderMa
          max_concurrent_jobs, portfolio_use_policy, usage_rights_mode, verification_status, payouts_active, \
          age_18_confirmed_at, demographic_opt_in, age_range, gender_identity, photo_url, onboarding_completed_at, \
          created_at, iban_masked, stripe_onboarding_deadline, revisions_policy_count, vetted_for_shipping, \
-         diary_theme, payout_schedule \
+         diary_theme, payout_schedule, practice_clip_completed, practice_clip_skipped, practice_clip_url \
          FROM creator_profiles WHERE id = $1",
     )
     .bind(creator_id)
@@ -1406,7 +1412,8 @@ pub async fn get_creator_workspace(State(st): State<ApiState>, headers: HeaderMa
          p.post_kind, p.niche_topic, p.hashtags, p.poll_options, p.contains_link, p.link_moderation_status, p.created_at \
          FROM community_posts p \
          JOIN creator_profiles cp ON cp.id = p.author_creator_id \
-         WHERE p.link_moderation_status = 'approved' OR p.author_creator_id = $1 \
+         WHERE COALESCE(p.is_test, false) = false \
+           AND (p.link_moderation_status = 'approved' OR p.author_creator_id = $1) \
          ORDER BY p.created_at DESC LIMIT 40",
     )
     .bind(creator_id)
@@ -1867,7 +1874,7 @@ pub async fn get_creator_workspace(State(st): State<ApiState>, headers: HeaderMa
 
     // 48h practice onboarding submission (CRT-27)
     let onboarding_submission = sqlx::query(
-        "SELECT topic, video_filename, notes, rubric_score, status, submitted_at, reviewed_at \
+        "SELECT topic, video_filename, media_url, notes, rubric_score, status, submitted_at, reviewed_at \
          FROM creator_onboarding_submissions WHERE creator_id = $1",
     )
     .bind(creator_id)
@@ -1878,6 +1885,7 @@ pub async fn get_creator_workspace(State(st): State<ApiState>, headers: HeaderMa
         json!({
             "topic": r.get::<String, _>("topic"),
             "video_filename": r.get::<String, _>("video_filename"),
+            "media_url": r.get::<Option<String>, _>("media_url").unwrap_or_default(),
             "notes": r.get::<String, _>("notes"),
             "rubric_score": r.get::<Option<i32>, _>("rubric_score"),
             "status": r.get::<String, _>("status"),
@@ -1978,15 +1986,29 @@ pub async fn get_creator_workspace(State(st): State<ApiState>, headers: HeaderMa
     let payouts_active: bool = prof.get("payouts_active");
     let age_confirmed = prof.get::<Option<DateTime<Utc>>, _>("age_18_confirmed_at").is_some();
     let photo_url: String = prof.get("photo_url");
+    let practice_clip_completed: bool = prof.get("practice_clip_completed");
+    let practice_clip_skipped: bool = prof.get("practice_clip_skipped");
+    let practice_clip_url: String = prof.get("practice_clip_url");
     let onboarding_assignment_status = onboarding_submission
         .get("status")
         .and_then(|v| v.as_str())
-        .unwrap_or("not_started")
+        .unwrap_or(if practice_clip_completed {
+            "submitted"
+        } else if practice_clip_skipped {
+            "skipped"
+        } else {
+            "not_started"
+        })
         .to_string();
     let has_usage_rates = usage_rights_rates.iter().any(|r| {
-        r.get("right_kind").and_then(|v| v.as_str()) == Some("paid_social")
-            && r.get("offered").and_then(|v| v.as_bool()).unwrap_or(false)
+        r.get("offered").and_then(|v| v.as_bool()).unwrap_or(false)
     });
+    let practice_step_done = practice_clip_completed
+        || practice_clip_skipped
+        || onboarding_assignment_status != "not_started"
+        || !portfolio.is_empty()
+        || !photo_url.trim().is_empty()
+        || prof.get::<String, _>("verification_status") == "approved";
 
     let completion_checks: &[(&str, bool)] = &[
         ("display_name", !short_name.trim().is_empty()),
@@ -2005,8 +2027,10 @@ pub async fn get_creator_workspace(State(st): State<ApiState>, headers: HeaderMa
         ("social_links", !social_links.is_empty()),
         ("shipping_address", has_shipping_address),
         ("payouts", payouts_active),
-        ("age_18_and_practice", age_confirmed && (!photo_url.trim().is_empty() || onboarding_assignment_status != "not_started" || prof.get::<String, _>("verification_status") == "approved")),
+        ("age_18_and_practice", age_confirmed && practice_step_done),
     ];
+    let (storage_used_bytes, storage_limit_bytes) =
+        crate::media_routes::get_user_storage_usage(pool, session.user_id).await;
     let comp_done = completion_checks.iter().filter(|(_, ok)| *ok).count();
     let comp_pct = ((comp_done as f64 / 17.0) * 100.0).round() as i32;
     let comp_items: Vec<Value> = completion_checks
@@ -2142,10 +2166,17 @@ pub async fn get_creator_workspace(State(st): State<ApiState>, headers: HeaderMa
             "photo_url": photo_url,
             "onboarding_completed": prof.get::<Option<DateTime<Utc>>, _>("onboarding_completed_at").is_some(),
             "onboarding_assignment_status": onboarding_assignment_status,
+            "practice_clip_completed": practice_clip_completed,
+            "practice_clip_skipped": practice_clip_skipped,
+            "practice_clip_url": practice_clip_url,
             "has_shipping_address": has_shipping_address,
             "shipping_address": shipping_address,
             "social_links": social_links,
             "dyna_stars": dyna_stars,
+        },
+        "storage_quota": {
+            "used_bytes": storage_used_bytes,
+            "limit_bytes": storage_limit_bytes,
         },
         "profile_completion": profile_completion,
         "usage_rights_rates": usage_rights_rates,
@@ -4403,15 +4434,20 @@ pub async fn request_shop_purchase_refund(
 }
 
 #[derive(Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct SubmitOnboardingReq {
+    #[serde(default)]
     pub topic: String,
+    #[serde(default)]
     pub video_filename: String,
     #[serde(default)]
+    pub media_url: Option<String>,
+    #[serde(default)]
     pub notes: String,
+    #[serde(default)]
+    pub skip: bool,
 }
 
-/// Submit 48-hour creator onboarding practice assignment (`POST /api/v1/creator/onboarding`, `CRT-27`).
+/// Submit or skip 48-hour creator onboarding practice assignment (`POST /api/v1/creator/onboarding`, `CRT-27`).
 pub async fn submit_creator_onboarding(
     State(st): State<ApiState>,
     headers: HeaderMap,
@@ -4424,6 +4460,43 @@ pub async fn submit_creator_onboarding(
         Ok(v) => v,
         Err(e) => return error_response(e),
     };
+    let pool = &st.services.db.primary;
+
+    if req.skip {
+        if let Err(e) = sqlx::query(
+            "INSERT INTO creator_onboarding_submissions (creator_id, topic, video_filename, media_url, notes, status, submitted_at) \
+             VALUES ($1, 'Practice clip skipped for now', '', '', '', 'skipped', now()) \
+             ON CONFLICT (creator_id) DO UPDATE SET \
+               status = CASE WHEN creator_onboarding_submissions.status IN ('submitted', 'approved') THEN creator_onboarding_submissions.status ELSE 'skipped' END, \
+               submitted_at = now()",
+        )
+        .bind(creator_id)
+        .execute(pool)
+        .await
+        {
+            return error_response(AppError::internal(e.to_string()));
+        }
+        let _ = sqlx::query(
+            "UPDATE creator_profiles \
+             SET practice_clip_skipped = true, \
+                 age_18_confirmed_at = COALESCE(age_18_confirmed_at, now()), \
+                 updated_at = now() \
+             WHERE id = $1",
+        )
+        .bind(creator_id)
+        .execute(pool)
+        .await;
+        return (
+            StatusCode::OK,
+            Json(json!({
+                "creator_id": creator_id,
+                "status": "skipped",
+                "practice_clip_skipped": true
+            })),
+        )
+            .into_response();
+    }
+
     let lower = req.video_filename.to_ascii_lowercase();
     if lower.ends_with(".svg") || lower.ends_with(".html") || lower.ends_with(".htm") {
         return error_response(AppError::unprocessable(
@@ -4431,30 +4504,73 @@ pub async fn submit_creator_onboarding(
             "SVG and HTML files are forbidden (DEC-13)",
         ));
     }
-    if req.topic.trim().is_empty() || req.video_filename.trim().is_empty() {
-        return error_response(AppError::unprocessable("invalid_onboarding", "topic and video filename required"));
+    let topic = if req.topic.trim().is_empty() {
+        "Creator practice clip".to_string()
+    } else {
+        req.topic.trim().to_string()
+    };
+    let media_url = req
+        .media_url
+        .as_deref()
+        .map(str::trim)
+        .unwrap_or("")
+        .to_string();
+    let filename = if req.video_filename.trim().is_empty() && !media_url.is_empty() {
+        "practice-clip.mp4".to_string()
+    } else {
+        req.video_filename.trim().to_string()
+    };
+    if filename.is_empty() && media_url.is_empty() {
+        return error_response(AppError::unprocessable(
+            "invalid_onboarding",
+            "Please upload a practice video clip or choose 'Skip for now'",
+        ));
     }
     let masked = mask_contacts(req.notes.trim(), None);
     if let Err(e) = sqlx::query(
-        "INSERT INTO creator_onboarding_submissions (creator_id, topic, video_filename, notes, status, submitted_at) \
-         VALUES ($1,$2,$3,$4,'submitted',now()) \
+        "INSERT INTO creator_onboarding_submissions (creator_id, topic, video_filename, media_url, notes, status, submitted_at) \
+         VALUES ($1,$2,$3,$4,$5,'submitted',now()) \
          ON CONFLICT (creator_id) DO UPDATE SET \
            topic = EXCLUDED.topic, \
            video_filename = EXCLUDED.video_filename, \
+           media_url = EXCLUDED.media_url, \
            notes = EXCLUDED.notes, \
            status = 'submitted', \
            submitted_at = now()",
     )
     .bind(creator_id)
-    .bind(req.topic.trim())
-    .bind(req.video_filename.trim())
+    .bind(&topic)
+    .bind(&filename)
+    .bind(&media_url)
     .bind(&masked.masked_text)
-    .execute(&st.services.db.primary)
+    .execute(pool)
     .await
     {
         return error_response(AppError::internal(e.to_string()));
     }
-    (StatusCode::CREATED, Json(json!({ "creator_id": creator_id, "status": "submitted" }))).into_response()
+    let _ = sqlx::query(
+        "UPDATE creator_profiles \
+         SET practice_clip_completed = true, \
+             practice_clip_skipped = false, \
+             practice_clip_url = CASE WHEN $2 <> '' THEN $2 ELSE practice_clip_url END, \
+             age_18_confirmed_at = COALESCE(age_18_confirmed_at, now()), \
+             updated_at = now() \
+         WHERE id = $1",
+    )
+    .bind(creator_id)
+    .bind(&media_url)
+    .execute(pool)
+    .await;
+    (
+        StatusCode::CREATED,
+        Json(json!({
+            "creator_id": creator_id,
+            "status": "submitted",
+            "practice_clip_completed": true,
+            "media_url": media_url
+        })),
+    )
+        .into_response()
 }
 
 /// One-click accept brief (`POST /api/v1/creator/opportunities/:campaign_id/accept`, Q-09).
@@ -4890,23 +5006,40 @@ pub async fn open_creator_job_dispute(
         .into_response()
 }
 
-/// Delete a creator portfolio sample (`DELETE /api/v1/creator/portfolio/:id`, C3).
+/// Delete a creator portfolio sample (`DELETE /api/v1/creator/portfolio/:id`, C3) and reclaim storage quota.
 pub async fn delete_creator_portfolio_item(
     State(st): State<ApiState>,
     headers: HeaderMap,
     Path(item_id): Path<Uuid>,
 ) -> Response {
-    let (_, creator_id) = match require_creator_session(&st, &headers).await {
+    let (session, creator_id) = match require_creator_session(&st, &headers).await {
         Ok(v) => v,
         Err(e) => return error_response(e),
     };
-    let res = sqlx::query("DELETE FROM creator_portfolio_items WHERE id = $1 AND creator_id = $2")
-        .bind(item_id)
-        .bind(creator_id)
-        .execute(&st.services.db.primary)
-        .await;
+    let pool = &st.services.db.primary;
+    let res = sqlx::query(
+        "DELETE FROM creator_portfolio_items WHERE id = $1 AND creator_id = $2 RETURNING media_url",
+    )
+    .bind(item_id)
+    .bind(creator_id)
+    .fetch_optional(pool)
+    .await;
     match res {
-        Ok(_) => Json(json!({ "id": item_id, "deleted": true })).into_response(),
+        Ok(Some(row)) => {
+            let media_url: String = row.get::<Option<String>, _>("media_url").unwrap_or_default();
+            if !media_url.is_empty() {
+                crate::media_routes::delete_media_by_url_for_user(pool, session.user_id, &media_url).await;
+            }
+            let (used, limit) = crate::media_routes::get_user_storage_usage(pool, session.user_id).await;
+            Json(json!({
+                "id": item_id,
+                "deleted": true,
+                "storage_used_bytes": used,
+                "storage_limit_bytes": limit
+            }))
+            .into_response()
+        }
+        Ok(None) => Json(json!({ "id": item_id, "deleted": true })).into_response(),
         Err(e) => error_response(AppError::internal(e.to_string())),
     }
 }

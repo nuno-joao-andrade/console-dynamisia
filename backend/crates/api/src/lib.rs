@@ -6,6 +6,7 @@ mod brand_agency_routes;
 mod creator_routes;
 mod email_sender;
 mod mcp_routes;
+mod media_routes;
 mod totp_qr;
 mod v3_routes;
 mod v4_routes;
@@ -289,6 +290,13 @@ pub fn build_customer_router(state: ApiState) -> Router {
         .route("/api/v1/creator/diary/moodboard/:id", delete(v8_integrations_routes::delete_creator_diary_moodboard_item))
         .route("/api/v1/creator/diary/notion-import", post(v8_integrations_routes::import_notion_to_creator_diary))
         .route("/api/v1/mcp/review-packet", get(v8_integrations_routes::download_mcp_review_packet))
+        .route(
+            "/api/v1/media/upload",
+            post(media_routes::upload_media)
+                .layer(axum::extract::DefaultBodyLimit::max(media_routes::MAX_SINGLE_UPLOAD_BYTES)),
+        )
+        .route("/api/v1/media/quota", get(media_routes::get_media_quota))
+        .route("/api/v1/media/:id", get(media_routes::stream_media).delete(media_routes::delete_media))
         .route("/api/content/:uuid", get(stream_content))
         .layer(TraceLayer::new_for_http())
         .layer(CorsLayer::permissive())
@@ -3541,6 +3549,7 @@ pub(crate) async fn load_creator_opportunities_list(
          LEFT JOIN LATERAL (SELECT sections FROM brief_versions b WHERE b.campaign_id = c.id ORDER BY b.version_no DESC LIMIT 1) bv ON true \
          WHERE c.status IN ('open_for_applications', 'active', 'live') \
            AND c.visibility IN ('public', 'managed') \
+           AND COALESCE(c.is_test, false) = false \
          ORDER BY COALESCE(c.published_at, c.created_at) DESC LIMIT 50",
     )
     .fetch_all(pool)

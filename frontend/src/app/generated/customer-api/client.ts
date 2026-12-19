@@ -2030,12 +2030,17 @@ export interface CreatorWorkspaceResponse {
   onboarding_submission: {
     topic: string;
     video_filename: string;
+    media_url?: string;
     notes: string;
     rubric_score: number | null;
     status: string;
     submitted_at: string;
     reviewed_at: string | null;
   } | null;
+  storage_quota?: {
+    used_bytes: number;
+    limit_bytes: number;
+  };
   notifications: Array<{
     id: string;
     code: string;

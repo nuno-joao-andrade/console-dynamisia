@@ -7045,18 +7045,27 @@ export function BrandAgencyWorkspace({
                 <p className="small muted">{BRAND_COPY.noPortfolioYet}</p>
               ) : (
                 <div className="port">
-                  {cr.portfolio.map((p) => (
+                  {cr.portfolio.map((p) => {
+                    const pRaw = p as Record<string, unknown>;
+                    const pMediaUrl = typeof pRaw.media_url === 'string' && pRaw.media_url ? pRaw.media_url : null;
+                    const pAspect = typeof pRaw.aspect_ratio === 'string' && pRaw.aspect_ratio ? pRaw.aspect_ratio : null;
+                    const pKind = String(p.format || '').toLowerCase().includes('photo') || String(p.format || '').toLowerCase().includes('image') ? 'image' : 'video';
+                    return (
                     <div className="stack sm" style={{ gap: 6 }} key={p.id}>
                       <PortfolioThumb
                         title={p.title}
                         durationSeconds={p.duration_seconds}
                         seed={p.id}
+                        mediaUrl={pMediaUrl}
+                        mediaKind={pKind}
+                        aspectRatio={pAspect}
                       />
                       <span className="tiny muted">
                         {`${p.niche} · ${humanizeToken(p.format)}`}
                       </span>
                     </div>
-                  ))}
+                    );
+                  })}
                 </div>
               )}
             </section>
@@ -10707,15 +10716,24 @@ export function BrandAgencyWorkspace({
                           className="port"
                           style={{ gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 8 }}
                         >
-                          {cr.portfolio.slice(0, 3).map((p) => (
+                          {cr.portfolio.slice(0, 3).map((p) => {
+                            const pRaw = p as Record<string, unknown>;
+                            const pMediaUrl = typeof pRaw.media_url === 'string' && pRaw.media_url ? pRaw.media_url : null;
+                            const pAspect = typeof pRaw.aspect_ratio === 'string' && pRaw.aspect_ratio ? pRaw.aspect_ratio : null;
+                            const pKind = String(p.format || '').toLowerCase().includes('photo') || String(p.format || '').toLowerCase().includes('image') ? 'image' : 'video';
+                            return (
                             <PortfolioThumb
                               key={p.id}
                               title={p.title}
                               durationSeconds={p.duration_seconds}
                               seed={p.id}
+                              mediaUrl={pMediaUrl}
+                              mediaKind={pKind}
+                              aspectRatio={pAspect}
                               mini
                             />
-                          ))}
+                            );
+                          })}
                         </div>
                       )}
 

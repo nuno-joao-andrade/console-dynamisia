@@ -1197,7 +1197,8 @@ pub async fn get_brand_bootstrap(
     for cr in cr_rows {
         let cid: Uuid = cr.get("id");
         let port_rows = sqlx::query(
-            "SELECT id, title, niche, format, duration_seconds FROM creator_portfolio_items \
+            "SELECT id, title, niche, format, duration_seconds, media_url, width, height, aspect_ratio \
+             FROM creator_portfolio_items \
              WHERE creator_id = $1 AND visibility = 'public_profile' ORDER BY created_at DESC LIMIT 6",
         )
         .bind(cid)
@@ -1213,6 +1214,10 @@ pub async fn get_brand_bootstrap(
                     "niche": p.get::<String, _>("niche"),
                     "format": p.get::<String, _>("format"),
                     "duration_seconds": p.get::<i32, _>("duration_seconds"),
+                    "media_url": p.get::<Option<String>, _>("media_url").unwrap_or_default(),
+                    "width": p.get::<Option<i32>, _>("width"),
+                    "height": p.get::<Option<i32>, _>("height"),
+                    "aspect_ratio": p.get::<Option<String>, _>("aspect_ratio"),
                 })
             })
             .collect();

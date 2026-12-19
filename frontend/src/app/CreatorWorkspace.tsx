@@ -945,8 +945,69 @@ export function CreatorWorkspace({
   const [reportReason, setReportReason] = useState<string>(CREATOR_COPY.commReportReasons[0]);
   const [reportDetails, setReportDetails] = useState('');
 
-  // Portfolio selected file label for CanopyFileUploader
+  // Portfolio selected file label & binary File for durable backend upload (/api/v1/media/upload)
   const [portFileName, setPortFileName] = useState<string | null>(null);
+  const [portSelectedFile, setPortSelectedFile] = useState<File | null>(null);
+  const [portUploadProgress, setPortUploadProgress] = useState<number | null>(null);
+
+  // Practice clip onboarding state (#/c/onboarding)
+  const [practiceTopic, setPracticeTopic] = useState('30s vertical product intro');
+  const [practiceNotes, setPracticeNotes] = useState('');
+  const [practiceFileName, setPracticeFileName] = useState<string | null>(null);
+  const [practiceSelectedFile, setPracticeSelectedFile] = useState<File | null>(null);
+  const [practiceUploadProgress, setPracticeUploadProgress] = useState<number | null>(null);
+
+  const uploadDurableMedia = (
+    file: File,
+    entityKind: 'portfolio' | 'practice_clip',
+    onProgress: (pct: number) => void
+  ): Promise<{ url: string; id: string; content_type: string; size_bytes: number }> => {
+    return new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      const qs = new URLSearchParams({
+        filename: file.name,
+        entity_kind: entityKind,
+      });
+      xhr.open('POST', `/api/v1/media/upload?${qs.toString()}`);
+      xhr.withCredentials = true;
+      xhr.setRequestHeader('Content-Type', file.type || 'application/octet-stream');
+      xhr.setRequestHeader('X-File-Name', file.name);
+      xhr.setRequestHeader('X-Entity-Kind', entityKind);
+      xhr.upload.onprogress = (evt) => {
+        if (evt.lengthComputable && evt.total > 0) {
+          onProgress(Math.min(99, Math.round((evt.loaded / evt.total) * 100)));
+        }
+      };
+      xhr.onload = () => {
+        let parsed: Record<string, unknown> = {};
+        try {
+          parsed = JSON.parse(xhr.responseText || '{}');
+        } catch {
+          parsed = {};
+        }
+        if (xhr.status >= 200 && xhr.status < 300 && typeof parsed.url === 'string') {
+          onProgress(100);
+          resolve({
+            url: parsed.url,
+            id: String(parsed.id ?? ''),
+            content_type: String(parsed.content_type ?? file.type),
+            size_bytes: Number(parsed.size_bytes ?? file.size),
+          });
+        } else {
+          const errObj = parsed.error as Record<string, unknown> | undefined;
+          const msg =
+            (errObj && typeof errObj.message === 'string' && errObj.message) ||
+            (typeof parsed.detail === 'string' && parsed.detail) ||
+            (xhr.status === 413
+              ? 'Account cloud storage limit of 400 MB exceeded. Delete older media files to free up space.'
+              : `Upload failed (HTTP ${xhr.status}). Please retry.`);
+          reject(new Error(msg));
+        }
+      };
+      xhr.onerror = () => reject(new Error('Network error during upload. Please check your connection and retry.'));
+      xhr.send(file);
+    });
+  };
 
   // Ask Dina page state (Creators default to Team relay while Dina AI shows Coming soon)
   const [guideTab, setGuideTab] = useState<'ai' | 'team'>('team');
@@ -9697,11 +9758,22 @@ export function CreatorWorkspace({
           onSubmit={(e) => {
             e.preventDefault();
             runAction(async () => {
+              if (!portSelectedFile) {
+                throw new Error('Please choose a video or image file to upload.');
+              }
+              setPortUploadProgress(1);
+              let uploaded: { url: string; id: string; content_type: string; size_bytes: number };
+              try {
+                uploaded = await uploadDurableMedia(portSelectedFile, 'portfolio', setPortUploadProgress);
+              } finally {
+                setPortUploadProgress(null);
+              }
               const payload: Record<string, unknown> = {
                 title: portTitle,
                 niche: portNiche,
                 format: portFormat,
                 duration_seconds: 30,
+                media_url: uploaded.url,
               };
               if (portFileName) payload.file_name = portFileName;
               if (portMediaProbe) {
@@ -9721,9 +9793,11 @@ export function CreatorWorkspace({
                 throw new Error(
                   typeof created?.detail === 'string'
                     ? created.detail
-                    : typeof created?.error === 'string'
-                      ? created.error
-                      : 'Could not add portfolio sample.'
+                    : typeof created?.error?.message === 'string'
+                      ? created.error.message
+                      : typeof created?.error === 'string'
+                        ? created.error
+                        : 'Could not add portfolio sample.'
                 );
               }
               if (created?.id) {
@@ -9732,7 +9806,7 @@ export function CreatorWorkspace({
                   desc: portDesc.trim() || undefined,
                   lang: portLang,
                   caps: portCaps,
-                  mediaUrl: portMediaProbe?.objectUrl,
+                  mediaUrl: uploaded.url,
                   mediaKind: portMediaProbe?.mediaKind,
                   width: portMediaProbe?.width,
                   height: portMediaProbe?.height,
@@ -9746,6 +9820,7 @@ export function CreatorWorkspace({
               setPortDesc('');
               setPortCaps([]);
               setPortFileName(null);
+              setPortSelectedFile(null);
               setPortMediaProbe(null);
               setPortPermChecked(false);
               setPortFeatureOnAdd(false);
@@ -9753,7 +9828,25 @@ export function CreatorWorkspace({
             });
           }}
         >
-          <h2 className="h3">{CREATOR_COPY.portfolioAddSingleLabel}</h2>
+          <div className="between wrap" style={{ gap: 8 }}>
+            <h2 className="h3">{CREATOR_COPY.portfolioAddSingleLabel}</h2>
+            {workspace.storage_quota && (
+              <span className="tag num" title="Combined account cloud storage quota">
+                {`Storage: ${(workspace.storage_quota.used_bytes / (1024 * 1024)).toFixed(1)} / ${(workspace.storage_quota.limit_bytes / (1024 * 1024)).toFixed(0)} MB`}
+              </span>
+            )}
+          </div>
+          {portUploadProgress !== null && (
+            <div className="stack sm" role="status" aria-live="polite">
+              <div className="between tiny">
+                <span>{'Uploading media to secure cloud storage...'}</span>
+                <span className="num">{`${portUploadProgress}%`}</span>
+              </div>
+              <div className="scorebar">
+                <i style={{ width: `${portUploadProgress}%`, background: 'var(--gradient-bridge)' }} />
+              </div>
+            </div>
+          )}
           <CanopyFileUploader
             id="pf-clip-file"
             label={CREATOR_COPY.portfolioDropSingleTitle}
@@ -9765,6 +9858,7 @@ export function CreatorWorkspace({
               const f = files[0];
               if (f) {
                 setPortFileName(f.name);
+                setPortSelectedFile(f);
                 if (!portTitle) {
                   setPortTitle(f.name.replace(/\.[^.]+$/, ''));
                 }
@@ -9775,6 +9869,7 @@ export function CreatorWorkspace({
             }}
             onClear={() => {
               setPortFileName(null);
+              setPortSelectedFile(null);
               setPortMediaProbe(null);
             }}
           />
@@ -12028,37 +12123,190 @@ export function CreatorWorkspace({
   }
 
   // ============================================================================
-  // 16. 48-HOUR ONBOARDING PRACTICE ASSESSMENT (`#/c/onboarding` - Read-Only View)
+  // 16. 48-HOUR ONBOARDING PRACTICE ASSESSMENT (`#/c/onboarding`)
   // ============================================================================
   if (cleanRoute === '/c/onboarding') {
+    const sub = workspace.onboarding_submission;
     return (
       <section className="stack">
         <a className="crumb" href="#/c/profile" onClick={(e) => onAnchor(e, '#/c/profile')}>
           {`← ${CREATOR_COPY.profileTitle}`}
         </a>
         <div className="card raised stack">
-          <div className="between">
+          <div className="between wrap" style={{ gap: 8 }}>
             <div>
               <h1>{t('creator.onboarding.title')}</h1>
               <p className="muted small">{t('creator.onboarding.subtitle')}</p>
             </div>
             <div className="row wrap">
-              <ComingSoonPill label={CREATOR_COPY.onboardingReadonlyBadge} />
+              {sub ? <StatusPill status={sub.status} /> : <span className="tag sky">{'Optional practice clip'}</span>}
               <DynaStarCoin stars={50} prefix="+" />
             </div>
           </div>
 
-          <div className="note info small">
-            <CanopyIcon name="info" size={16} />
-            <span>{t('v3.creator.onboarding_readonly')}</span>
-          </div>
-
-          {workspace.onboarding_submission && (
-            <div className="well between small">
-              <span>{`${workspace.onboarding_submission.topic} · ${workspace.onboarding_submission.video_filename}`}</span>
-              <StatusPill status={workspace.onboarding_submission.status} />
+          {sub && (
+            <div className="well stack sm">
+              <div className="between small">
+                <strong>{sub.topic || 'Practice clip'}</strong>
+                <StatusPill status={sub.status} />
+              </div>
+              {sub.media_url && (
+                <div style={{ maxWidth: 320 }}>
+                  <PortfolioThumb
+                    title={sub.topic || 'Practice clip'}
+                    seed={sub.media_url}
+                    mediaUrl={sub.media_url}
+                    mediaKind="video"
+                  />
+                </div>
+              )}
             </div>
           )}
+
+          <form
+            className="stack"
+            onSubmit={(e) => {
+              e.preventDefault();
+              runAction(async () => {
+                let mediaUrl = sub?.media_url || '';
+                let filename = practiceFileName || sub?.video_filename || '';
+                if (practiceSelectedFile) {
+                  setPracticeUploadProgress(1);
+                  try {
+                    const uploaded = await uploadDurableMedia(
+                      practiceSelectedFile,
+                      'practice_clip',
+                      setPracticeUploadProgress
+                    );
+                    mediaUrl = uploaded.url;
+                    filename = practiceSelectedFile.name;
+                  } finally {
+                    setPracticeUploadProgress(null);
+                  }
+                }
+                if (!mediaUrl && !filename) {
+                  throw new Error('Please upload a short practice video clip or click "Skip for now".');
+                }
+                const res = await fetch('/api/v1/creator/onboarding', {
+                  method: 'POST',
+                  credentials: 'include',
+                  headers: { 'content-type': 'application/json' },
+                  body: JSON.stringify({
+                    topic: practiceTopic.trim() || 'Creator practice clip',
+                    video_filename: filename,
+                    media_url: mediaUrl,
+                    notes: practiceNotes.trim(),
+                    skip: false,
+                  }),
+                });
+                const body = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                  throw new Error(
+                    typeof body?.error?.message === 'string'
+                      ? body.error.message
+                      : 'Could not submit practice clip. Please retry.'
+                  );
+                }
+                setPracticeFileName(null);
+                setPracticeSelectedFile(null);
+                onBanner('Practice clip saved! Your profile completion has been updated.');
+                await onRefresh();
+              });
+            }}
+          >
+            {practiceUploadProgress !== null && (
+              <div className="stack sm" role="status" aria-live="polite">
+                <div className="between tiny">
+                  <span>{'Uploading practice clip...'}</span>
+                  <span className="num">{`${practiceUploadProgress}%`}</span>
+                </div>
+                <div className="scorebar">
+                  <i style={{ width: `${practiceUploadProgress}%`, background: 'var(--gradient-bridge)' }} />
+                </div>
+              </div>
+            )}
+            <CanopyFileUploader
+              id="practice-clip-file"
+              label="Upload a 15-30s vertical 9:16 practice clip"
+              buttonLabel="Choose video file"
+              hint="MP4, MOV, or WebM (counts toward your 400 MB account storage quota)"
+              accept="video/mp4,video/quicktime,video/webm"
+              selectedFileName={practiceFileName}
+              onFilesSelected={(files) => {
+                const f = files[0];
+                if (f) {
+                  setPracticeFileName(f.name);
+                  setPracticeSelectedFile(f);
+                }
+              }}
+              onClear={() => {
+                setPracticeFileName(null);
+                setPracticeSelectedFile(null);
+              }}
+            />
+            <div className="grid2">
+              <div className="field">
+                <label htmlFor="practice-topic">{'Clip topic'}</label>
+                <input
+                  id="practice-topic"
+                  className="inp"
+                  value={practiceTopic}
+                  onChange={(e) => setPracticeTopic(e.target.value)}
+                  placeholder="e.g. 30s vertical product intro"
+                />
+              </div>
+              <div className="field">
+                <label htmlFor="practice-notes">{'Notes (optional)'}</label>
+                <input
+                  id="practice-notes"
+                  className="inp"
+                  value={practiceNotes}
+                  onChange={(e) => setPracticeNotes(e.target.value)}
+                  placeholder="Lighting, hook approach, or gear used"
+                />
+              </div>
+            </div>
+
+            <div className="row wrap" style={{ gap: 10 }}>
+              <button
+                type="submit"
+                className="btn primary"
+                disabled={practiceUploadProgress !== null}
+              >
+                {practiceUploadProgress !== null ? 'Uploading...' : 'Submit practice clip'}
+              </button>
+              <button
+                type="button"
+                className="btn"
+                disabled={practiceUploadProgress !== null}
+                onClick={() =>
+                  runAction(async () => {
+                    const res = await fetch('/api/v1/creator/onboarding', {
+                      method: 'POST',
+                      credentials: 'include',
+                      headers: { 'content-type': 'application/json' },
+                      body: JSON.stringify({ skip: true }),
+                    });
+                    if (!res.ok) {
+                      throw new Error('Could not skip practice clip right now. Please retry.');
+                    }
+                    onBanner('Practice clip skipped — your profile completion has been updated.');
+                    await onRefresh();
+                    onNavigateHash('#/c/profile');
+                  })
+                }
+              >
+                {'Skip for now'}
+              </button>
+              <a
+                className="btn ghost"
+                href="#/c/profile"
+                onClick={(e) => onAnchor(e, '#/c/profile')}
+              >
+                {CREATOR_COPY.profileTitle}
+              </a>
+            </div>
+          </form>
 
           <div className="well stack sm">
             <h2 className="h4">{CREATOR_COPY.onboardingCriteriaTitle}</h2>
@@ -12067,23 +12315,6 @@ export function CreatorWorkspace({
                 <li key={item}>{item}</li>
               ))}
             </ul>
-          </div>
-
-          <div className="row wrap">
-            <a
-              className="btn primary sm"
-              href="#/c/dash"
-              onClick={(e) => onAnchor(e, '#/c/dash')}
-            >
-              {t('v3.coming_soon.back_home')}
-            </a>
-            <a
-              className="btn sm"
-              href="#/c/profile"
-              onClick={(e) => onAnchor(e, '#/c/profile')}
-            >
-              {CREATOR_COPY.profileTitle}
-            </a>
           </div>
         </div>
       </section>
